@@ -1,41 +1,43 @@
-<!-- ==================== PART 1 OF 5: COMPLETE HEAD & STYLES (v39) ==================== -->
+<!-- ==================== PART 1 OF 5: HEAD & IPHONE/DESKTOP RESPONSIVE STYLES (v40) ==================== -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Peri's Scope — Tymoczko 3D/4D Orbifold Explorer v39 • Salamander Grand + MusicXML + Montreux II</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Peri's Scope — Tymoczko 3D/4D Orbifold Explorer v40 • iPhone + Desktop</title>
 <style>
   :root {
     --bg: #0d1117; --panel: #161b22; --panel-alt: #1c222b; --border: #30363d;
     --text: #e6edf3; --muted: #8b949e; --accent: #4da3ff; --gold: #f5b942;
     --red: #ff5c77; --green: #3fb950; --purple: #a371f7;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    display: flex; flex-direction: column; height: 100vh; overflow: hidden; user-select: none;
+    display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; user-select: none;
   }
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.035;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   header {
-    background: var(--panel); border-bottom: 1px solid var(--border); padding: 8px 14px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; z-index: 10;
+    background: var(--panel); border-bottom: 1px solid var(--border);
+    padding: max(8px, env(safe-area-inset-top)) 12px 8px 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; z-index: 10;
   }
-  .title-block h1 { font-size: 14.5px; font-weight: 700; letter-spacing: 0.3px; color: #fff; }
-  .title-block span { font-size: 11px; color: var(--muted); }
-  .transport { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .title-block h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.3px; color: #fff; }
+  .title-block span { font-size: 10.5px; color: var(--muted); }
+  .transport { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
   button, select, input[type="text"] {
     background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
     border-radius: 6px; padding: 5px 9px; font-size: 11.5px; transition: all 0.18s ease;
   }
-  button, select { cursor: pointer; }
+  button, select { cursor: pointer; min-height: 30px; }
   input[type="text"] { user-select: text; cursor: text; }
   button:hover, select:hover, input[type="text"]:focus { border-color: var(--accent); outline: none; }
-  button:active { transform: translateY(0); }
   button.primary {
     background: linear-gradient(180deg, #388bfd 0%, #1f6feb 100%);
     border-color: #58a6ff; color: #fff; font-weight: 600; box-shadow: 0 1px 3px rgba(31, 111, 235, 0.4);
@@ -47,9 +49,9 @@
   button.solo-active { background: rgba(163, 113, 247, 0.22); border-color: var(--purple); color: #d2a8ff; font-weight: 600; }
   .slider-group {
     display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted);
-    background: var(--panel-alt); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--panel-alt); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); min-height: 30px;
   }
-  input[type="range"] { width: 72px; accent-color: var(--accent); }
+  input[type="range"] { width: 68px; accent-color: var(--accent); }
   main { display: grid; grid-template-columns: 1fr 400px; flex: 1; min-height: 0; }
   .stage {
     position: relative; display: flex; flex-direction: column; overflow: hidden;
@@ -60,28 +62,28 @@
   canvas:active { cursor: grabbing; }
   canvas.explore-cursor { cursor: crosshair; }
   .hud-overlay {
-    position: absolute; top: 12px; left: 14px; pointer-events: none;
+    position: absolute; top: 10px; left: 12px; pointer-events: none;
     background: rgba(13, 17, 23, 0.84); border: 1px solid var(--border);
-    border-radius: 8px; padding: 10px 14px; backdrop-filter: blur(6px); max-width: 500px;
+    border-radius: 8px; padding: 9px 12px; backdrop-filter: blur(6px); max-width: 490px;
   }
-  .hud-chord { font-size: 19px; font-weight: 800; color: #fff; margin-bottom: 2px; }
-  .hud-sub { font-size: 11.5px; color: var(--gold); font-weight: 600; }
-  .hud-notes { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .hud-chord { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+  .hud-sub { font-size: 11px; color: var(--gold); font-weight: 600; }
+  .hud-notes { font-size: 11px; color: var(--muted); margin-top: 3px; }
   .hud-solo { font-size: 11px; color: #d2a8ff; margin-top: 3px; font-weight: 600; }
-  .hud-motif { font-size: 10.5px; color: #7ee787; margin-top: 3px; font-weight: 600; }
+  .hud-motif { font-size: 10px; color: #7ee787; margin-top: 3px; font-weight: 600; }
   .camera-bar {
-    position: absolute; bottom: 12px; left: 14px; right: 14px;
+    position: absolute; bottom: 10px; left: 12px; right: 12px;
     background: rgba(13, 17, 23, 0.88); border: 1px solid var(--border); border-radius: 8px;
-    padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; backdrop-filter: blur(6px); z-index: 5;
+    padding: 5px 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; backdrop-filter: blur(6px); z-index: 5;
   }
-  .camera-bar .cam-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-right: 2px; }
-  .camera-bar button { padding: 3px 8px; font-size: 11px; }
+  .camera-bar .cam-lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-right: 2px; }
+  .camera-bar button { padding: 3px 7px; font-size: 10.5px; min-height: 26px; }
   .camera-bar button.active { background: rgba(77, 163, 255, 0.24); border-color: var(--accent); color: #fff; font-weight: 700; }
-  .camera-bar .cam-slider { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--muted); margin-left: auto; }
-  .camera-bar input[type="range"] { width: 64px; }
+  .camera-bar .cam-slider { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--muted); margin-left: auto; }
+  .camera-bar input[type="range"] { width: 58px; }
   .sidebar {
-    background: var(--panel); border-left: 1px solid var(--border); padding: 12px;
-    overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 10px;
+    background: var(--panel); border-left: 1px solid var(--border); padding: 11px;
+    overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 9px;
   }
   .card { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; min-width: 0; }
   .card h2 {
@@ -95,8 +97,8 @@
   .metric .val.gold { color: var(--gold); } .metric .val.red { color: var(--red); } .metric .val.blue { color: var(--accent); }
   .slot-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 6px; }
   .slot {
-    background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 5px 0;
-    text-align: center; font-size: 10px; color: var(--muted); position: relative; cursor: pointer; touch-action: manipulation;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 7px 0;
+    text-align: center; font-size: 10.5px; color: var(--muted); position: relative; cursor: pointer; touch-action: manipulation;
   }
   .slot:hover { border-color: var(--accent); }
   .slot.hit { background: rgba(77, 163, 255, 0.2); border-color: var(--accent); color: #fff; font-weight: 700; }
@@ -105,17 +107,17 @@
   .slot.now { outline: 2px solid var(--gold); }
   .editor-row { display: grid; grid-template-columns: 78px minmax(0, 1fr); align-items: center; gap: 6px; font-size: 11px; margin-bottom: 6px; }
   .editor-row label { color: var(--muted); font-size: 10.5px; }
-  .editor-row input[type="text"], .editor-row select { width: 100%; padding: 4px 7px; font-size: 11px; background: var(--bg); }
+  .editor-row input[type="text"], .editor-row select { width: 100%; padding: 5px 7px; font-size: 12px; background: var(--bg); }
   .editor-actions { display: flex; gap: 6px; margin-top: 4px; }
-  .editor-actions button { flex: 1; padding: 4px 6px; font-size: 10.5px; }
-  .mixer-row { display: grid; grid-template-columns: 102px minmax(0, 1fr) 54px; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 5px; }
+  .editor-actions button { flex: 1; padding: 6px; font-size: 11px; }
+  .mixer-row { display: grid; grid-template-columns: 102px minmax(0, 1fr) 54px; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 6px; }
   .mixer-row label { display: flex; align-items: center; gap: 5px; color: var(--text); cursor: pointer; white-space: nowrap; }
   .mixer-row select, .mixer-row input[type="range"] { width: 100%; min-width: 0; text-overflow: ellipsis; }
-  .mixer-row button { width: 100%; padding: 4px; font-size: 10px; text-align: center; }
+  .mixer-row button { width: 100%; padding: 4px; font-size: 10.5px; text-align: center; }
   .mixer-row span { text-align: right; color: var(--muted); font-size: 10px; white-space: nowrap; }
   .progress-track { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; height: 7px; overflow: hidden; margin-bottom: 7px; }
   .progress-fill { height: 100%; width: 0%; background: var(--gold); transition: width 0.2s ease; }
-  .piano-wrap { position: relative; height: 78px; display: flex; background: #090c10; border-radius: 6px; padding: 4px; border: 1px solid var(--border); touch-action: none; }
+  .piano-wrap { position: relative; height: 86px; display: flex; background: #090c10; border-radius: 6px; padding: 4px; border: 1px solid var(--border); touch-action: none; }
   .w-key {
     flex: 1; background: #e6edf3; border: 1px solid #8b949e; border-radius: 0 0 4px 4px; margin: 0 1px;
     position: relative; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
@@ -124,14 +126,18 @@
   .w-key.active { background: var(--gold); border-color: #fff; }
   .w-key.solo-lit { background: #d2a8ff; border-color: var(--purple); }
   .b-key {
-    position: absolute; top: 4px; width: 7.2%; height: 46px; background: #161b22; border: 1px solid #000;
+    position: absolute; top: 4px; width: 7.2%; height: 50px; background: #161b22; border: 1px solid #000;
     border-radius: 0 0 3px 3px; z-index: 3; cursor: pointer; display: flex; flex-direction: column;
     justify-content: flex-end; align-items: center; padding-bottom: 3px; color: #8b949e; font-size: 8px; touch-action: none;
   }
   .b-key.active { background: var(--accent); color: #fff; }
   .b-key.solo-lit { background: var(--purple); color: #fff; }
-  .scrubber-bar { background: var(--panel); border-top: 1px solid var(--border); padding: 6px 10px; display: flex; align-items: center; gap: 4px; overflow-x: auto; height: 46px; }
-  .pill { flex: 0 0 auto; padding: 3px 7px; border-radius: 5px; background: var(--panel-alt); border: 1px solid var(--border); font-size: 10px; color: var(--muted); cursor: pointer; text-align: center; line-height: 1.15; }
+  .scrubber-bar {
+    background: var(--panel); border-top: 1px solid var(--border);
+    padding: 5px 8px max(6px, env(safe-area-inset-bottom)) 8px;
+    display: flex; align-items: center; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; min-height: 48px; flex-shrink: 0;
+  }
+  .pill { flex: 0 0 auto; padding: 4px 8px; border-radius: 5px; background: var(--panel-alt); border: 1px solid var(--border); font-size: 10px; color: var(--muted); cursor: pointer; text-align: center; line-height: 1.15; }
   .pill .m { font-weight: 700; color: var(--text); display: block; }
   .pill .c { font-size: 9px; }
   .pill.editorial { border-bottom: 2px solid var(--gold); }
@@ -139,59 +145,86 @@
   .pill.in-loop { border-top: 2px solid var(--gold); }
   .pill.active { background: #1f6feb; border-color: #58a6ff; color: #fff; }
   .pill.active .m { color: #fff; }
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 8, 12, 0.82); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 8, 12, 0.82); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px; }
   .modal-backdrop.open { display: flex; }
-  .manual-window { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 880px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 18px 48px rgba(0,0,0,0.65); user-select: text; }
-  .manual-header { padding: 12px 18px; background: var(--bg); border-bottom: 1px solid var(--border); border-radius: 12px 12px 0 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .manual-header h2 { font-size: 14px; color: #fff; font-weight: 800; }
-  .manual-actions { display: flex; gap: 8px; }
-  .manual-body { padding: 18px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
-  .manual-body h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 8px; }
-  .manual-body p, .manual-body li { font-size: 12px; color: var(--text); line-height: 1.5; }
-  .manual-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-  .manual-table th { background: var(--bg); color: var(--gold); text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--border); }
-  .manual-table td { padding: 6px 9px; border-bottom: 1px solid var(--border); color: var(--text); }
-  .manual-body code { background: var(--bg); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-family: monospace; font-size: 11px; color: #79c0ff; }
+  .manual-window { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 880px; max-height: 88dvh; display: flex; flex-direction: column; box-shadow: 0 18px 48px rgba(0,0,0,0.65); user-select: text; }
+  .manual-header { padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--border); border-radius: 12px 12px 0 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .manual-header h2 { font-size: 13.5px; color: #fff; font-weight: 800; }
+  .manual-actions { display: flex; gap: 6px; }
+  .manual-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 14px; }
+  .manual-body h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 8px; }
+  .manual-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .manual-table th { background: var(--bg); color: var(--gold); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  .manual-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); color: var(--text); }
+  .manual-body code { background: var(--bg); border: 1px solid var(--border); padding: 1px 4px; border-radius: 4px; font-family: monospace; font-size: 10.5px; color: #79c0ff; }
+
+  /* ==================== IPHONE & MOBILE PORTRAIT/LANDSCAPE LAYOUT ==================== */
+  @media (max-width: 860px) {
+    body { height: auto; min-height: 100dvh; overflow-y: auto; overflow-x: hidden; }
+    header { padding: max(8px, env(safe-area-inset-top)) 10px 8px 10px; }
+    .title-block { width: 100%; }
+    .title-block h1 { font-size: 13.5px; }
+    .title-block span { display: block; font-size: 10px; }
+    .transport {
+      width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px; scrollbar-width: none;
+    }
+    .transport::-webkit-scrollbar { display: none; }
+    .transport > * { flex: 0 0 auto; }
+    main { display: flex; flex-direction: column; flex: none; }
+    .stage { height: 340px; min-height: 310px; border-bottom: 1px solid var(--border); }
+    .hud-overlay { top: 8px; left: 8px; right: 8px; max-width: none; padding: 7px 10px; }
+    .hud-chord { font-size: 15.5px; }
+    .hud-sub { font-size: 10px; }
+    .hud-notes, .hud-solo { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hud-motif { display: none; }
+    .camera-bar { bottom: 8px; left: 8px; right: 8px; padding: 4px 7px; gap: 4px; }
+    .camera-bar .cam-lbl { display: none; }
+    .camera-bar .cam-slider { margin-left: 0; width: 100%; justify-content: space-between; padding-top: 2px; }
+    .sidebar { border-left: none; overflow: visible; padding: 10px; padding-bottom: 62px; }
+    .editor-row input[type="text"], .editor-row select { font-size: 16px; }
+    .scrubber-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; box-shadow: 0 -4px 16px rgba(0,0,0,0.55); }
+  }
 </style>
 </head>
-<!-- ==================== END OF PART 1 OF 5 (v39) ==================== -->
-<!-- ==================== PART 2 OF 5: COMPLETE BODY & UI MARKUP (v39) ==================== -->
+<!-- ==================== END OF PART 1 OF 5 (v40) ==================== -->
+<!-- ==================== PART 2 OF 5: COMPLETE BODY & UI MARKUP (v40) ==================== -->
 <body>
 <header>
   <div class="title-block">
-    <h1>Bill Evans — "Peri's Scope" (Montreux II, 1970) • v39</h1>
-    <span>Tymoczko 3D/4D Orbifold • Salamander Grand Piano • Exact 72-Bar Transcription • MusicXML + MIDI</span>
+    <h1>Bill Evans — "Peri's Scope" (Montreux II, 1970) • v40</h1>
+    <span>Tymoczko 3D/4D Orbifold • Salamander Grand • Exact 72-Bar Transcription • MusicXML + MIDI</span>
   </div>
   <div class="transport">
-    <button id="btnPlay" class="primary">Play (Space)</button>
+    <button id="btnPlay" class="primary">Play</button>
     <button id="btnTest">Audition</button>
     <button id="btnSolo" class="solo-active">RH Solo: ON</button>
     <select id="chorusSelect" title="Jump &amp; reset playback to section">
-      <option value="all" selected>Full Performance (mm. 1–72)</option>
-      <option value="intro">2-Bar Intro (mm. 1–2)</option>
+      <option value="all" selected>Full (mm. 1–72)</option>
+      <option value="intro">Intro (mm. 1–2)</option>
       <option value="head">Head (mm. 3–26)</option>
-      <option value="solo1">Solo Chorus 1 (mm. 27–50)</option>
-      <option value="solo2">Solo Chorus 2 + Aug Climb (mm. 51–72)</option>
+      <option value="solo1">Solo 1 (mm. 27–50)</option>
+      <option value="solo2">Solo 2 (mm. 51–72)</option>
     </select>
     <select id="loopPresetSelect" title="A–B Shed Loop Presets (Shortcut: L)">
       <option value="off" selected>Loop: Off</option>
-      <option value="bar">Loop Current Bar (L)</option>
-      <option value="crossrhythm">Shed: Cross-Rhythm Planing (mm. 15–18)</option>
+      <option value="bar">Loop Current Bar</option>
+      <option value="crossrhythm">Shed: Cross-Rhythm (mm. 15–18)</option>
       <option value="solobreak">Shed: Solo Break (mm. 25–26)</option>
       <option value="abm6">Shed: Abm6 / G7alt (mm. 47–49)</option>
-      <option value="poleclimb">Shed: Ascending Aug Chords (mm. 57–58)</option>
+      <option value="poleclimb">Shed: Aug Climb (mm. 57–58)</option>
     </select>
     <select id="voicingModeSelect" title="Voicing density">
-      <option value="5note" selected>5-Note Block Drop-2</option>
-      <option value="4note">4-Note A/B Rootless</option>
-      <option value="3note">3-Note Shells (3D Prism)</option>
+      <option value="5note" selected>5-Note Drop-2</option>
+      <option value="4note">4-Note A/B</option>
+      <option value="3note">3-Note Shells</option>
     </select>
     <select id="abFormSelect" title="Force A or B voicing form">
-      <option value="auto">A/B: Auto Voice-Led</option>
-      <option value="A">Force Form A (3rd Bottom)</option>
-      <option value="B">Force Form B (7th Bottom)</option>
+      <option value="auto">A/B: Auto</option>
+      <option value="A">Form A (3rd)</option>
+      <option value="B">Form B (7th)</option>
     </select>
-    <button id="btnPole">Center Pole</button>
+    <button id="btnPole">Pole</button>
     <button id="btnExplore">Explore</button>
     <div class="slider-group">
       <span>Slice</span>
@@ -204,8 +237,8 @@
       <span id="bpmVal">152</span>
     </div>
     <button id="btnExportXml" class="export-btn" title="Download 72-Bar Grand Staff MusicXML (.musicxml)">MusicXML</button>
-    <button id="btnExportMidi" class="export-btn" title="Download Multi-Track Standard MIDI File (.mid)">Export MIDI</button>
-    <button id="btnManual" class="manual-btn" title="Open User Manual (Shortcut: M)">Manual (M)</button>
+    <button id="btnExportMidi" class="export-btn" title="Download Multi-Track Standard MIDI File (.mid)">MIDI</button>
+    <button id="btnManual" class="manual-btn" title="Open User Manual (Shortcut: M)">Manual</button>
     <button id="btnFullscreen" title="Toggle Fullscreen (V or Shift+F)">⛶</button>
   </div>
 </header>
@@ -223,17 +256,17 @@
 
     <div class="camera-bar" id="cameraBar">
       <span class="cam-lbl">View</span>
-      <button data-cam="auto" class="active" title="Shortcut: 1">1 Auto Orbit</button>
-      <button data-cam="oblique" title="Shortcut: 2">2 Oblique 3D</button>
-      <button data-cam="top" title="Shortcut: 3">3 Top Simplex</button>
-      <button data-cam="pole" title="Shortcut: 4">4 Center Pole</button>
-      <button data-cam="side" title="Shortcut: 5">5 Elevation</button>
-      <button id="btnResetPan" title="Center view (Shortcut: R)">Reset Pan</button>
+      <button data-cam="auto" class="active" title="Shortcut: 1">1 Auto</button>
+      <button data-cam="oblique" title="Shortcut: 2">2 Oblique</button>
+      <button data-cam="top" title="Shortcut: 3">3 Top</button>
+      <button data-cam="pole" title="Shortcut: 4">4 Pole</button>
+      <button data-cam="side" title="Shortcut: 5">5 Side</button>
+      <button id="btnResetPan" title="Center view (Shortcut: R)">Reset</button>
       <div class="cam-slider">
         <span>Zoom</span>
         <input type="range" id="zoomSlider" min="0.4" max="4.5" step="0.05" value="1.65" />
         <span id="lblZoom">1.65x</span>
-        <span style="margin-left:6px">Trail</span>
+        <span style="margin-left:4px">Trail</span>
         <input type="range" id="trailSlider" min="4" max="48" step="1" value="16" />
         <span id="lblTrail">16</span>
       </div>
@@ -305,7 +338,7 @@
 
     <div class="card">
       <h2>
-        <span>8th-Note Grid (Click/Tap Slot • 3 = Tuplet)</span>
+        <span>8th-Note Grid (Tap Slot • 3 = Tuplet)</span>
         <span style="color:var(--purple)">● RH Solo</span>
       </h2>
       <div class="slot-grid" id="slotGrid">
@@ -323,7 +356,7 @@
     <div class="card">
       <h2>
         <span>Trio Studio Mixer</span>
-        <span id="sampleStatus" style="color:var(--gold)">Click Play/Audition to Load</span>
+        <span id="sampleStatus" style="color:var(--gold)">Tap Play/Audition to Load</span>
       </h2>
       <div class="mixer-row">
         <label>Piano Timbre</label>
@@ -386,7 +419,7 @@
 
     <div class="card">
       <h2>
-        <span>Audition Piano (Touch / A–K • Oct: Z/X)</span>
+        <span>Audition Piano (Slide / A–K • Oct: Z/X)</span>
         <span style="color:var(--muted)">Octave <strong id="octDisp" style="color:#fff">4</strong></span>
       </h2>
       <div class="piano-wrap" id="pianoKeys"></div>
@@ -399,13 +432,25 @@
 <div class="modal-backdrop" id="manualModal">
   <div class="manual-window">
     <div class="manual-header">
-      <h2>Peri's Scope Orbifold Explorer v39 — Salamander Grand &amp; Montreux II Score</h2>
+      <h2>Peri's Scope Orbifold Explorer v40 — Montreux II Transcription &amp; Touch Guide</h2>
       <div class="manual-actions">
-        <button class="primary" onclick="window.print()">Print / Save as PDF</button>
-        <button id="btnCloseManual">Close (Esc)</button>
+        <button class="primary" onclick="window.print()">Print / PDF</button>
+        <button id="btnCloseManual">Close</button>
       </div>
     </div>
     <div class="manual-body">
+      <div>
+        <h3>iPhone &amp; Touch Controls</h3>
+        <table class="manual-table">
+          <thead><tr><th>Gesture</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1-Finger Drag on 3D Canvas</strong></td><td>Orbit the 3D/4D orbifold geometry in real time.</td></tr>
+            <tr><td><strong>2-Finger Pinch / Drag</strong></td><td>Pinch to zoom (0.4x–4.5x) or drag with two fingers to pan.</td></tr>
+            <tr><td><strong>Bottom Measure Strip</strong></td><td>Swipe horizontally and tap any measure pill (1–72) to jump immediately.</td></tr>
+            <tr><td><strong>Audition Keyboard</strong></td><td>Tap or slide across keys for smooth glissando auditioning.</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div>
         <h3>Exact 72-Bar Montreux II Transcription Landmarks (pp. 5–8)</h3>
         <table class="manual-table">
@@ -417,15 +462,14 @@
             <tr><td><strong>Solo Break</strong></td><td>mm. 25–26</td><td><code>| C/G | N.C. |</code> — Outlines Cmaj9 with chromatic passing tones (<code>Db</code> and <code>G#</code>).</td></tr>
             <tr><td><strong>Abm6 Upper Structure</strong></td><td>m. 48</td><td><code>G7alt</code> — Descending <code>Abm6</code> triad arpeggio (Ab melodic minor over G7).</td></tr>
             <tr><td><strong>Ascending Aug Chords</strong></td><td>mm. 57–58</td><td><code>C+ → D+ → E+ → F#+</code> — Right-hand augmented triads climbing the E whole-tone scale.</td></tr>
-            <tr><td><strong>MusicXML &amp; MIDI</strong></td><td>Header Bar</td><td>Exports a 2-staff <code>.musicxml</code> lead sheet (chord symbols + tuplets) or 3-track <code>.mid</code> file.</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 </div>
-<!-- ==================== END OF PART 2 OF 5 (v39) ==================== -->
-<!-- ==================== PART 3 OF 5: RIFF BANK & MEASURES 1–26 (INTRO + HEAD) (v39) ==================== -->
+<!-- ==================== END OF PART 2 OF 5 (v40) ==================== -->
+<!-- ==================== PART 3 OF 5: RIFF BANK & MEASURES 1–26 (INTRO + HEAD) (v40) ==================== -->
 <script>
 (() => {
   "use strict";
@@ -512,8 +556,8 @@
     { m: 24, sec: "HEAD", ch: "G11",        r: 7,  formA: [53,57,60,62], formB: [55,60,62,67], bass: [43,50], hits: [0,4], sync: 2, motif: "Head m.24 — G11 Dominant Suspension",  solo: [[0,83],[2,81],[4,79],[6,77],[7,76]] },
     { m: 25, sec: "HEAD", ch: "C/G (Break)",r: 0,  formA: [55,60,64,67], formB: [55,60,64,71], bass: [43],    hits: [0],   sync: 3, editorial: true, motif: riff("solo_break_m25").label, solo: riff("solo_break_m25").notes },
     { m: 26, sec: "HEAD", ch: "N.C. (Break)",r: 0, tacet: true, formA: [], formB: [], bass: [], hits: [], sync: 3, editorial: true, motif: riff("solo_break_m26").label, solo: riff("solo_break_m26").notes },
-<!-- ==================== END OF PART 3 OF 5 (v39) ==================== -->
-<!-- ==================== PART 4 OF 5: MEASURES 27–72, ORBIFOLD GEOMETRY & SALAMANDER GRAND ENGINE (v39) ==================== -->
+<!-- ==================== END OF PART 3 OF 5 (v40) ==================== -->
+<!-- ==================== PART 4 OF 5: MEASURES 27–72, ORBIFOLD GEOMETRY & SALAMANDER GRAND ENGINE (v40) ==================== -->
     // --- SOLO CHORUS 1 (mm. 27-50, p. 6 & p. 7) ---
     { m: 27, sec: "SOLO CHORUS 1", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
     { m: 28, sec: "SOLO CHORUS 1", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,4], sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
@@ -647,7 +691,6 @@
   let audioCtx = null, dryGain = null, wetGain = null, reverbNode = null, compFilter = null;
   let wafPlayer = null, isLoadingBanks = false;
 
-  // Salamander Grand Studio Samples (A1 through C7, fetched & decoded into AudioBuffers)
   const SALAMANDER_BASE = ["https://tonejs", "github.io/audio/salamander/"].join(".");
   const SALAMANDER_MAP = [
     [33, "A1.mp3"], [36, "C2.mp3"], [42, "Fs2.mp3"], [45, "A2.mp3"],
@@ -724,7 +767,6 @@
     isLoadingBanks = true;
     const timbreKey = document.getElementById("timbreSelect").value;
 
-    // Load trio rhythm section SoundFonts in background
     (async () => {
       for (const u of EXTRA_SCRIPTS) {
         try {
@@ -914,8 +956,8 @@
     src.connect(filt); filt.connect(env); env.connect(dryGain);
     src.start(t); src.stop(t + 0.4);
   }
-<!-- ==================== END OF PART 4 OF 5 (v39) ==================== -->
-<!-- ==================== PART 5 OF 5: MUSICXML, MIDI EXPORT, BAR EDITOR & 3D RENDERER (v39) ==================== -->
+<!-- ==================== END OF PART 4 OF 5 (v40) ==================== -->
+<!-- ==================== PART 5A OF 5: STATE, BAR EDITOR, MUSICXML, MIDI & SCHEDULER (v40) ==================== -->
   // ==================== STATE & UI REFERENCES ====================
   let currentBarIdx = 0; // Start at Measure 1 (2-Bar Unaccompanied Quarter-Note Triplet Intro)
   let currentSlot = 0;
@@ -938,6 +980,11 @@
   let isPanning = false;
   let lastMouseX = 0;
   let lastMouseY = 0;
+
+  // iPhone multi-touch pinch & pan tracking
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1.65;
+  let lastTouchCenter = null;
 
   const canvas = document.getElementById("orbifoldCanvas");
   const ctx = canvas.getContext("2d");
@@ -1099,7 +1146,7 @@
       `<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "${dtdUrl}">`,
       `<score-partwise version="3.1">`,
       `  <work><work-title>Peri's Scope (Montreux II, 1970)</work-title></work>`,
-      `  <identification><creator type="composer">Bill Evans</creator><encoding><software>Peri's Scope Orbifold Explorer v39</software></encoding></identification>`,
+      `  <identification><creator type="composer">Bill Evans</creator><encoding><software>Peri's Scope Orbifold Explorer v40</software></encoding></identification>`,
       `  <part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list>`,
       `  <part id="P1">`
     ];
@@ -1176,7 +1223,7 @@
     });
 
     xml.push(`  </part>`, `</score-partwise>`);
-    downloadBlob(new Blob([xml.join("\n")], { type: "application/vnd.recordare.musicxml+xml;charset=utf-8" }), "peris_scope_montreux_ii_v39.musicxml");
+    downloadBlob(new Blob([xml.join("\n")], { type: "application/vnd.recordare.musicxml+xml;charset=utf-8" }), "peris_scope_montreux_ii_v40.musicxml");
   }
 
   function writeVarLen(val) {
@@ -1283,7 +1330,7 @@
       ...buildMidiTrack(compEvents),
       ...buildMidiTrack(bassEvents)
     ]);
-    downloadBlob(new Blob([midiBytes], { type: "audio/midi" }), "peris_scope_montreux_ii_v39.mid");
+    downloadBlob(new Blob([midiBytes], { type: "audio/midi" }), "peris_scope_montreux_ii_v40.mid");
   }
 
   // ==================== 72-MEASURE SCRUBBER & EXACT LANDMARK LOOPS ====================
@@ -1508,15 +1555,16 @@
     initAudio();
     isPlaying = !isPlaying;
     const btn = document.getElementById("btnPlay");
+    const isMobile = window.innerWidth <= 860;
     if (isPlaying) {
-      btn.textContent = "Pause (Space)";
+      btn.textContent = isMobile ? "Pause" : "Pause (Space)";
       schedBarIdx = currentBarIdx;
       schedSlot = 0;
       schedPrevMidis = prevVoicingMidis;
       nextSlotTime = audioCtx.currentTime + 0.04;
       schedulerTick();
     } else {
-      btn.textContent = "Play (Space)";
+      btn.textContent = isMobile ? "Play" : "Play (Space)";
       clearTimeout(timerID);
     }
   }
@@ -1528,7 +1576,8 @@
       document.exitFullscreen().catch(() => {});
     }
   }
-
+<!-- ==================== END OF PART 5A OF 5 (v40) ==================== -->
+<!-- ==================== PART 5B OF 5: 3D RENDERER, IPHONE GESTURES & CONTROLS (v40) ==================== -->
   // ==================== 3D/4D ORBIFOLD RENDERER (4.5x ZOOM + PAN) ====================
   function project3D(pt, w, h) {
     let ay = rotY, ax = rotX;
@@ -1704,23 +1753,27 @@
   }
   requestAnimationFrame(renderOrbifold);
 
-  // ==================== CANVAS MOUSE/TOUCH ZOOM, PAN & EXPLORE ====================
+  // ==================== DESKTOP MOUSE + IPHONE TOUCH GESTURES ON CANVAS ====================
+  function triggerExploreTap(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((clientY - rect.top) / rect.height) * 2 - 1;
+    const root = Math.round(((nx + 1) / 2) * 11);
+    const spread = Math.max(2, Math.min(5, Math.round((1 - Math.abs(ny)) * 4) + 2));
+    const chord = [48 + root, 48 + root + spread, 48 + root + spread * 2, 48 + root + spread * 3];
+    initAudio();
+    const now = audioCtx.currentTime;
+    chord.forEach((m, i) => playPianoNote(m, now + i * 0.015, 0.9, 0.75, false));
+    const analysis = analyzeOrbifold(chord, prevVoicingMidis);
+    trailHistory.push({ pos: analysis.pos, ch: `Explore (${chord.map(midiToName).join("-")})`, m: "?", pole: analysis.poleDist < 0.5 });
+    prevVoicingMidis = chord;
+  }
+
   canvas.addEventListener("contextmenu", e => e.preventDefault());
 
   canvas.addEventListener("mousedown", e => {
     if (exploreMode && e.button === 0 && !e.shiftKey) {
-      const rect = canvas.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-      const root = Math.round(((nx + 1) / 2) * 11);
-      const spread = Math.max(2, Math.min(5, Math.round((1 - Math.abs(ny)) * 4) + 2));
-      const chord = [48 + root, 48 + root + spread, 48 + root + spread * 2, 48 + root + spread * 3];
-      initAudio();
-      const now = audioCtx.currentTime;
-      chord.forEach((m, i) => playPianoNote(m, now + i * 0.015, 0.9, 0.75, false));
-      const analysis = analyzeOrbifold(chord, prevVoicingMidis);
-      trailHistory.push({ pos: analysis.pos, ch: `Explore (${chord.map(midiToName).join("-")})`, m: "?", pole: analysis.poleDist < 0.5 });
-      prevVoicingMidis = chord;
+      triggerExploreTap(e.clientX, e.clientY);
       return;
     }
     isDragging = true;
@@ -1757,6 +1810,69 @@
     document.getElementById("zoomSlider").value = zoom;
     document.getElementById("lblZoom").textContent = `${zoom.toFixed(2)}x`;
   }, { passive: false });
+
+  // iPhone 1-finger Orbit + 2-finger Pinch-to-Zoom & Pan
+  canvas.addEventListener("touchstart", e => {
+    e.preventDefault();
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      if (exploreMode) {
+        triggerExploreTap(t.clientX, t.clientY);
+        return;
+      }
+      isDragging = true;
+      lastMouseX = t.clientX;
+      lastMouseY = t.clientY;
+      pinchStartDist = 0;
+    } else if (e.touches.length === 2) {
+      isDragging = false;
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchStartDist = Math.hypot(dx, dy);
+      pinchStartZoom = zoom;
+      lastTouchCenter = {
+        x: (e.touches[0].clientX + e.touches[1].clientX) * 0.5,
+        y: (e.touches[0].clientY + e.touches[1].clientY) * 0.5
+      };
+    }
+  }, { passive: false });
+
+  canvas.addEventListener("touchmove", e => {
+    e.preventDefault();
+    if (e.touches.length === 1 && isDragging) {
+      const t = e.touches[0];
+      const dx = t.clientX - lastMouseX;
+      const dy = t.clientY - lastMouseY;
+      lastMouseX = t.clientX;
+      lastMouseY = t.clientY;
+      camMode = "custom";
+      document.querySelectorAll("#cameraBar button[data-cam]").forEach(b => b.classList.remove("active"));
+      rotY += dx * 0.01;
+      rotX = Math.max(-1.45, Math.min(1.45, rotX + dy * 0.01));
+    } else if (e.touches.length === 2 && pinchStartDist > 0) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      zoom = Math.max(0.4, Math.min(4.5, +(pinchStartZoom * (dist / pinchStartDist)).toFixed(2)));
+      document.getElementById("zoomSlider").value = zoom;
+      document.getElementById("lblZoom").textContent = `${zoom.toFixed(2)}x`;
+
+      const cx = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+      const cy = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
+      if (lastTouchCenter) {
+        const dpr = window.devicePixelRatio || 1;
+        panX += (cx - lastTouchCenter.x) * dpr;
+        panY += (cy - lastTouchCenter.y) * dpr;
+      }
+      lastTouchCenter = { x: cx, y: cy };
+    }
+  }, { passive: false });
+
+  canvas.addEventListener("touchend", () => {
+    isDragging = false;
+    pinchStartDist = 0;
+    lastTouchCenter = null;
+  });
 
   // ==================== AUDITION PIANO (TOUCH GLISSANDO + A-K • OCTAVE Z/X) ====================
   const KEY_DEFS = [
@@ -2074,4 +2190,4 @@
 </script>
 </body>
 </html>
-<!-- ==================== END OF PART 5 OF 5 (v39) ==================== -->
+<!-- ==================== END OF PART 5B OF 5 (v40) ==================== -->
