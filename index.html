@@ -1,143 +1,320 @@
-<!-- ==================== PART 1 OF 5: HEAD & IPHONE/DESKTOP RESPONSIVE STYLES (v40) ==================== -->
+<!-- ==================== PART 1 OF 5: DOCUMENT HEAD & RESPONSIVE STYLES (v42) ==================== -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<!-- Viewport locked for native-app feel on iPhone while supporting canvas pinch-to-zoom -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<!-- Apple iOS Home Screen Web-App Fullscreen Meta Tags -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>Peri's Scope — Tymoczko 3D/4D Orbifold Explorer v40 • iPhone + Desktop</title>
+<title>Peri's Scope — Tymoczko 3D/4D Orbifold Explorer v42 • Varied Comping + iPhone</title>
 <style>
+  /* ==================== 1. DESIGN TOKENS & COLOR PALETTE ==================== */
   :root {
-    --bg: #0d1117; --panel: #161b22; --panel-alt: #1c222b; --border: #30363d;
-    --text: #e6edf3; --muted: #8b949e; --accent: #4da3ff; --gold: #f5b942;
-    --red: #ff5c77; --green: #3fb950; --purple: #a371f7;
+    --bg: #0d1117;          /* Deep obsidian studio backdrop */
+    --panel: #161b22;       /* Primary header & sidebar surface */
+    --panel-alt: #1c222b;   /* Card & interactive control surface */
+    --border: #30363d;      /* Subtle hairline structural border */
+    --text: #e6edf3;        /* High-contrast primary typography */
+    --muted: #8b949e;       /* Secondary labels & metadata */
+    --accent: #4da3ff;      /* Voice-leading & active focus blue */
+    --gold: #f5b942;        /* Current orbifold position & tuplet marker */
+    --red: #ff5c77;         /* Symmetry pole & augmented triad alert */
+    --green: #3fb950;       /* Export actions & explore cursor state */
+    --purple: #a371f7;      /* Right-hand solo line & voice-leading trail */
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  /* ==================== 2. GLOBAL RESET & BASE LAYOUT ==================== */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
-    background: var(--bg); color: var(--text);
+    background: var(--bg);
+    color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; user-select: none;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    user-select: none;
   }
+
+  /* Subtle analog film grain texture across the studio surface */
   body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.035;
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.035;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+
+  /* ==================== 3. TOP HEADER & TRANSPORT CONTROLS ==================== */
   header {
-    background: var(--panel); border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
     padding: max(8px, env(safe-area-inset-top)) 12px 8px 12px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    z-index: 10;
   }
+
   .title-block h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.3px; color: #fff; }
   .title-block span { font-size: 10.5px; color: var(--muted); }
   .transport { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+
   button, select, input[type="text"] {
-    background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
-    border-radius: 6px; padding: 5px 9px; font-size: 11.5px; transition: all 0.18s ease;
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11.5px;
+    transition: all 0.18s ease;
   }
   button, select { cursor: pointer; min-height: 30px; }
   input[type="text"] { user-select: text; cursor: text; }
   button:hover, select:hover, input[type="text"]:focus { border-color: var(--accent); outline: none; }
+
+  /* Semantic action button accents */
   button.primary {
     background: linear-gradient(180deg, #388bfd 0%, #1f6feb 100%);
-    border-color: #58a6ff; color: #fff; font-weight: 600; box-shadow: 0 1px 3px rgba(31, 111, 235, 0.4);
+    border-color: #58a6ff;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(31, 111, 235, 0.4);
   }
   button.export-btn { background: rgba(63, 185, 80, 0.16); border-color: var(--green); color: #7ee787; font-weight: 600; }
   button.manual-btn { background: rgba(245, 185, 66, 0.16); border-color: var(--gold); color: var(--gold); font-weight: 700; }
   button.pole-active { background: rgba(255, 92, 119, 0.2); border-color: var(--red); color: #ff8fa3; font-weight: 600; }
   button.explore-active { background: rgba(63, 185, 80, 0.2); border-color: var(--green); color: #7ee787; font-weight: 600; }
   button.solo-active { background: rgba(163, 113, 247, 0.22); border-color: var(--purple); color: #d2a8ff; font-weight: 600; }
+
   .slider-group {
-    display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted);
-    background: var(--panel-alt); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); min-height: 30px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--panel-alt);
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    min-height: 30px;
   }
-  input[type="range"] { width: 68px; accent-color: var(--accent); }
+  input[type="range"] { width: 66px; accent-color: var(--accent); }
+
+  /* ==================== 4. MAIN WORKSPACE & 3D ORBIFOLD STAGE ==================== */
   main { display: grid; grid-template-columns: 1fr 400px; flex: 1; min-height: 0; }
+
   .stage {
-    position: relative; display: flex; flex-direction: column; overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     background: radial-gradient(ellipse at 50% 40%, rgba(77, 163, 255, 0.06) 0%, transparent 55%),
                 radial-gradient(circle at 50% 45%, #161d29 0%, #090c10 100%);
   }
+
   canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
   canvas:active { cursor: grabbing; }
   canvas.explore-cursor { cursor: crosshair; }
+
+  /* Floating harmonic HUD overlay with interactive collapse button */
   .hud-overlay {
-    position: absolute; top: 10px; left: 12px; pointer-events: none;
-    background: rgba(13, 17, 23, 0.84); border: 1px solid var(--border);
-    border-radius: 8px; padding: 9px 12px; backdrop-filter: blur(6px); max-width: 490px;
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    background: rgba(13, 17, 23, 0.84);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 11px;
+    backdrop-filter: blur(6px);
+    max-width: 490px;
+    z-index: 4;
   }
+  .hud-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hud-toggle-btn { padding: 2px 7px; font-size: 10px; min-height: 22px; background: rgba(255, 255, 255, 0.06); color: var(--muted); }
+  .hud-overlay.collapsed .hud-details { display: none; }
   .hud-chord { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 2px; }
   .hud-sub { font-size: 11px; color: var(--gold); font-weight: 600; }
   .hud-notes { font-size: 11px; color: var(--muted); margin-top: 3px; }
   .hud-solo { font-size: 11px; color: #d2a8ff; margin-top: 3px; font-weight: 600; }
   .hud-motif { font-size: 10px; color: #7ee787; margin-top: 3px; font-weight: 600; }
+
+  /* Bottom camera presets, zoom, and trail controls */
   .camera-bar {
-    position: absolute; bottom: 10px; left: 12px; right: 12px;
-    background: rgba(13, 17, 23, 0.88); border: 1px solid var(--border); border-radius: 8px;
-    padding: 5px 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; backdrop-filter: blur(6px); z-index: 5;
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    right: 12px;
+    background: rgba(13, 17, 23, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 9px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(6px);
+    z-index: 5;
   }
   .camera-bar .cam-lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-right: 2px; }
   .camera-bar button { padding: 3px 7px; font-size: 10.5px; min-height: 26px; }
   .camera-bar button.active { background: rgba(77, 163, 255, 0.24); border-color: var(--accent); color: #fff; font-weight: 700; }
   .camera-bar .cam-slider { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--muted); margin-left: auto; }
   .camera-bar input[type="range"] { width: 58px; }
+
+  /* ==================== 5. SIDEBAR PANELS, MIXER & AUDITION KEYBOARD ==================== */
   .sidebar {
-    background: var(--panel); border-left: 1px solid var(--border); padding: 11px;
-    overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 9px;
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 11px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
   }
+
   .card { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; min-width: 0; }
   .card h2 {
-    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted);
-    margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    margin-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
   }
+
   .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .metric { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
   .metric .lbl { font-size: 10px; color: var(--muted); }
   .metric .val { font-size: 13px; font-weight: 700; color: #fff; margin-top: 2px; }
-  .metric .val.gold { color: var(--gold); } .metric .val.red { color: var(--red); } .metric .val.blue { color: var(--accent); }
+  .metric .val.gold { color: var(--gold); }
+  .metric .val.red { color: var(--red); }
+  .metric .val.blue { color: var(--accent); }
+
+  /* 8th-Note rhythmic grid slots */
   .slot-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 6px; }
   .slot {
-    background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 7px 0;
-    text-align: center; font-size: 10.5px; color: var(--muted); position: relative; cursor: pointer; touch-action: manipulation;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 7px 0;
+    text-align: center;
+    font-size: 10.5px;
+    color: var(--muted);
+    position: relative;
+    cursor: pointer;
+    touch-action: manipulation;
   }
   .slot:hover { border-color: var(--accent); }
   .slot.hit { background: rgba(77, 163, 255, 0.2); border-color: var(--accent); color: #fff; font-weight: 700; }
   .slot.solohit::after { content: ''; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--purple); }
   .slot.tuplet::before { content: '3'; position: absolute; top: 1px; left: 3px; font-size: 7.5px; color: var(--gold); font-weight: 800; }
   .slot.now { outline: 2px solid var(--gold); }
+
+  /* Live Bar Editor inputs */
   .editor-row { display: grid; grid-template-columns: 78px minmax(0, 1fr); align-items: center; gap: 6px; font-size: 11px; margin-bottom: 6px; }
   .editor-row label { color: var(--muted); font-size: 10.5px; }
   .editor-row input[type="text"], .editor-row select { width: 100%; padding: 5px 7px; font-size: 12px; background: var(--bg); }
   .editor-actions { display: flex; gap: 6px; margin-top: 4px; }
   .editor-actions button { flex: 1; padding: 6px; font-size: 11px; }
+
+  /* Trio Studio Mixer rows */
   .mixer-row { display: grid; grid-template-columns: 102px minmax(0, 1fr) 54px; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 6px; }
   .mixer-row label { display: flex; align-items: center; gap: 5px; color: var(--text); cursor: pointer; white-space: nowrap; }
   .mixer-row select, .mixer-row input[type="range"] { width: 100%; min-width: 0; text-overflow: ellipsis; }
   .mixer-row button { width: 100%; padding: 4px; font-size: 10.5px; text-align: center; }
   .mixer-row span { text-align: right; color: var(--muted); font-size: 10px; white-space: nowrap; }
+
   .progress-track { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; height: 7px; overflow: hidden; margin-bottom: 7px; }
   .progress-fill { height: 100%; width: 0%; background: var(--gold); transition: width 0.2s ease; }
+
+  /* Touch-glissando audition piano keyboard */
   .piano-wrap { position: relative; height: 86px; display: flex; background: #090c10; border-radius: 6px; padding: 4px; border: 1px solid var(--border); touch-action: none; }
   .w-key {
-    flex: 1; background: #e6edf3; border: 1px solid #8b949e; border-radius: 0 0 4px 4px; margin: 0 1px;
-    position: relative; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-    padding-bottom: 4px; color: #161b22; font-size: 9px; font-weight: 700; touch-action: none;
+    flex: 1;
+    background: #e6edf3;
+    border: 1px solid #8b949e;
+    border-radius: 0 0 4px 4px;
+    margin: 0 1px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 4px;
+    color: #161b22;
+    font-size: 9px;
+    font-weight: 700;
+    touch-action: none;
   }
   .w-key.active { background: var(--gold); border-color: #fff; }
   .w-key.solo-lit { background: #d2a8ff; border-color: var(--purple); }
   .b-key {
-    position: absolute; top: 4px; width: 7.2%; height: 50px; background: #161b22; border: 1px solid #000;
-    border-radius: 0 0 3px 3px; z-index: 3; cursor: pointer; display: flex; flex-direction: column;
-    justify-content: flex-end; align-items: center; padding-bottom: 3px; color: #8b949e; font-size: 8px; touch-action: none;
+    position: absolute;
+    top: 4px;
+    width: 7.2%;
+    height: 50px;
+    background: #161b22;
+    border: 1px solid #000;
+    border-radius: 0 0 3px 3px;
+    z-index: 3;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 3px;
+    color: #8b949e;
+    font-size: 8px;
+    touch-action: none;
   }
   .b-key.active { background: var(--accent); color: #fff; }
   .b-key.solo-lit { background: var(--purple); color: #fff; }
+
+  /* ==================== 6. BOTTOM 72-BAR SCRUBBER & MANUAL MODAL ==================== */
   .scrubber-bar {
-    background: var(--panel); border-top: 1px solid var(--border);
+    background: var(--panel);
+    border-top: 1px solid var(--border);
     padding: 5px 8px max(6px, env(safe-area-inset-bottom)) 8px;
-    display: flex; align-items: center; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; min-height: 48px; flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    min-height: 48px;
+    flex-shrink: 0;
   }
-  .pill { flex: 0 0 auto; padding: 4px 8px; border-radius: 5px; background: var(--panel-alt); border: 1px solid var(--border); font-size: 10px; color: var(--muted); cursor: pointer; text-align: center; line-height: 1.15; }
+  .pill {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--muted);
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.15;
+  }
   .pill .m { font-weight: 700; color: var(--text); display: block; }
   .pill .c { font-size: 9px; }
   .pill.editorial { border-bottom: 2px solid var(--gold); }
@@ -145,6 +322,7 @@
   .pill.in-loop { border-top: 2px solid var(--gold); }
   .pill.active { background: #1f6feb; border-color: #58a6ff; color: #fff; }
   .pill.active .m { color: #fff; }
+
   .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 8, 12, 0.82); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px; }
   .modal-backdrop.open { display: flex; }
   .manual-window { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 880px; max-height: 88dvh; display: flex; flex-direction: column; box-shadow: 0 18px 48px rgba(0,0,0,0.65); user-select: text; }
@@ -158,47 +336,68 @@
   .manual-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); color: var(--text); }
   .manual-body code { background: var(--bg); border: 1px solid var(--border); padding: 1px 4px; border-radius: 4px; font-family: monospace; font-size: 10.5px; color: #79c0ff; }
 
-  /* ==================== IPHONE & MOBILE PORTRAIT/LANDSCAPE LAYOUT ==================== */
+  /* ==================== 7. IPHONE & MOBILE PORTRAIT/LANDSCAPE BREAKPOINT ==================== */
   @media (max-width: 860px) {
     body { height: auto; min-height: 100dvh; overflow-y: auto; overflow-x: hidden; }
     header { padding: max(8px, env(safe-area-inset-top)) 10px 8px 10px; }
     .title-block { width: 100%; }
     .title-block h1 { font-size: 13.5px; }
     .title-block span { display: block; font-size: 10px; }
+
+    /* Horizontally swipeable transport bar on narrow iPhone viewports */
     .transport {
-      width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-      padding-bottom: 4px; scrollbar-width: none;
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      scrollbar-width: none;
     }
     .transport::-webkit-scrollbar { display: none; }
     .transport > * { flex: 0 0 auto; }
+
     main { display: flex; flex-direction: column; flex: none; }
-    .stage { height: 340px; min-height: 310px; border-bottom: 1px solid var(--border); }
+
+    /* Expanded 62dvh / 460px minimum prism stage on iPhone */
+    .stage {
+      height: 62dvh;
+      min-height: 460px;
+      border-bottom: 1px solid var(--border);
+    }
+
     .hud-overlay { top: 8px; left: 8px; right: 8px; max-width: none; padding: 7px 10px; }
     .hud-chord { font-size: 15.5px; }
     .hud-sub { font-size: 10px; }
     .hud-notes, .hud-solo { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hud-motif { display: none; }
+
     .camera-bar { bottom: 8px; left: 8px; right: 8px; padding: 4px 7px; gap: 4px; }
     .camera-bar .cam-lbl { display: none; }
     .camera-bar .cam-slider { margin-left: 0; width: 100%; justify-content: space-between; padding-top: 2px; }
-    .sidebar { border-left: none; overflow: visible; padding: 10px; padding-bottom: 62px; }
+
+    .sidebar { border-left: none; overflow: visible; padding: 10px; padding-bottom: 64px; }
+    /* 16px font prevents iOS Safari automatic viewport zoom on text input focus */
     .editor-row input[type="text"], .editor-row select { font-size: 16px; }
     .scrubber-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; box-shadow: 0 -4px 16px rgba(0,0,0,0.55); }
   }
 </style>
 </head>
-<!-- ==================== END OF PART 1 OF 5 (v40) ==================== -->
-<!-- ==================== PART 2 OF 5: COMPLETE BODY & UI MARKUP (v40) ==================== -->
+<!-- ==================== END OF PART 1 OF 5 (v42) ==================== -->
+<!-- ==================== PART 2 OF 5: COMMENTED BODY & UI MARKUP (v42) ==================== -->
 <body>
+<!-- ==================== TOP HEADER & TRANSPORT BAR ==================== -->
 <header>
   <div class="title-block">
-    <h1>Bill Evans — "Peri's Scope" (Montreux II, 1970) • v40</h1>
-    <span>Tymoczko 3D/4D Orbifold • Salamander Grand • Exact 72-Bar Transcription • MusicXML + MIDI</span>
+    <h1>Bill Evans — "Peri's Scope" (Montreux II, 1970) • v42</h1>
+    <span>Tymoczko 3D/4D Orbifold • Salamander Grand • Varied Comping • MusicXML + MIDI</span>
   </div>
   <div class="transport">
+    <!-- Primary Playback & Audition Controls -->
     <button id="btnPlay" class="primary">Play</button>
     <button id="btnTest">Audition</button>
     <button id="btnSolo" class="solo-active">RH Solo: ON</button>
+
+    <!-- Section Jump & A-B Shed Loop Presets -->
     <select id="chorusSelect" title="Jump &amp; reset playback to section">
       <option value="all" selected>Full (mm. 1–72)</option>
       <option value="intro">Intro (mm. 1–2)</option>
@@ -214,6 +413,15 @@
       <option value="abm6">Shed: Abm6 / G7alt (mm. 47–49)</option>
       <option value="poleclimb">Shed: Aug Climb (mm. 57–58)</option>
     </select>
+
+    <!-- Comping Rhythm Style & Voicing Density Selectors -->
+    <select id="compRhythmSelect" title="Switch between varied score comping rhythms or groove presets">
+      <option value="score" selected>Comp: Varied (Evans)</option>
+      <option value="charleston">Comp: Charleston (1 &amp; 2&amp;)</option>
+      <option value="and2_4">Comp: And-of-2 &amp; Beat 4</option>
+      <option value="sync1and3">Comp: Anticipate (1&amp; &amp; 3)</option>
+      <option value="cross3">Comp: 3-Beat Cross-Rhythm</option>
+    </select>
     <select id="voicingModeSelect" title="Voicing density">
       <option value="5note" selected>5-Note Drop-2</option>
       <option value="4note">4-Note A/B</option>
@@ -224,6 +432,8 @@
       <option value="A">Form A (3rd)</option>
       <option value="B">Form B (7th)</option>
     </select>
+
+    <!-- Geometry & Tempo Controls -->
     <button id="btnPole">Pole</button>
     <button id="btnExplore">Explore</button>
     <div class="slider-group">
@@ -236,6 +446,8 @@
       <input type="range" id="bpmSlider" min="80" max="220" value="152" />
       <span id="bpmVal">152</span>
     </div>
+
+    <!-- Notation Export & Manual Actions -->
     <button id="btnExportXml" class="export-btn" title="Download 72-Bar Grand Staff MusicXML (.musicxml)">MusicXML</button>
     <button id="btnExportMidi" class="export-btn" title="Download Multi-Track Standard MIDI File (.mid)">MIDI</button>
     <button id="btnManual" class="manual-btn" title="Open User Manual (Shortcut: M)">Manual</button>
@@ -243,17 +455,27 @@
   </div>
 </header>
 
+<!-- ==================== MAIN WORKSPACE (3D CANVAS + SIDEBAR) ==================== -->
 <main>
+  <!-- Left/Top Stage: Interactive 3D/4D Orbifold Viewport -->
   <div class="stage">
     <canvas id="orbifoldCanvas"></canvas>
-    <div class="hud-overlay">
-      <div class="hud-sub" id="hudSection">2-BAR INTRO • MEASURE 1</div>
+
+    <!-- Floating Harmonic & Comping Rhythm HUD with Mobile Collapse Button -->
+    <div class="hud-overlay" id="hudOverlay">
+      <div class="hud-top-row">
+        <div class="hud-sub" id="hudSection">2-BAR INTRO • MEASURE 1</div>
+        <button id="btnToggleHud" class="hud-toggle-btn" title="Collapse/Expand HUD">Hide HUD</button>
+      </div>
       <div class="hud-chord" id="hudChord">N.C. (Unison Triplet Intro)</div>
-      <div class="hud-notes" id="hudNotes">Comping: Tacet (Unison Quarter-Note Triplets)</div>
-      <div class="hud-solo" id="hudSolo">RH Solo Line: D5 → E5 → F5 (Quarter-Note Triplets)</div>
-      <div class="hud-motif" id="hudMotif">Evans Device: Unison Quarter-Note Triplet Intro (mm. 1–2)</div>
+      <div class="hud-details">
+        <div class="hud-notes" id="hudNotes">Comping: Tacet (Unison Quarter-Note Triplets)</div>
+        <div class="hud-solo" id="hudSolo">RH Solo Line: D5 → E5 → F5 (Quarter-Note Triplets)</div>
+        <div class="hud-motif" id="hudMotif">Evans Device: Unison Quarter-Note Triplet Intro (mm. 1–2)</div>
+      </div>
     </div>
 
+    <!-- Bottom Camera Angle, Zoom & Trajectory Trail Bar -->
     <div class="camera-bar" id="cameraBar">
       <span class="cam-lbl">View</span>
       <button data-cam="auto" class="active" title="Shortcut: 1">1 Auto</button>
@@ -273,7 +495,9 @@
     </div>
   </div>
 
+  <!-- Right/Bottom Sidebar: Geometry Metrics, Bar Editor, Grid, Mixer & Audition Keyboard -->
   <aside class="sidebar">
+    <!-- 1. Tymoczko Voice-Leading & Set-Theory Telemetry -->
     <div class="card">
       <h2>
         <span>Tymoczko Voice-Leading &amp; Set Metrics</span>
@@ -307,6 +531,7 @@
       </div>
     </div>
 
+    <!-- 2. Live Bar Editor (Custom Chord, Comping Notes & Evans Riff Loader) -->
     <div class="card">
       <h2>
         <span>Live Bar Editor (Chord &amp; Solo Riff)</span>
@@ -336,6 +561,7 @@
       </div>
     </div>
 
+    <!-- 3. Sub-Beat 8th-Note Slot Grid (Shows Comping Hits & Solo Tuplets) -->
     <div class="card">
       <h2>
         <span>8th-Note Grid (Tap Slot • 3 = Tuplet)</span>
@@ -353,6 +579,7 @@
       </div>
     </div>
 
+    <!-- 4. Trio Studio Mixer (Salamander Grand + SoundFonts + Tone/Reverb/Swing) -->
     <div class="card">
       <h2>
         <span>Trio Studio Mixer</span>
@@ -417,6 +644,7 @@
       </div>
     </div>
 
+    <!-- 5. Touch-Glissando & QWERTY Audition Keyboard -->
     <div class="card">
       <h2>
         <span>Audition Piano (Slide / A–K • Oct: Z/X)</span>
@@ -427,12 +655,14 @@
   </aside>
 </main>
 
+<!-- ==================== BOTTOM 72-BAR HORIZONTAL SCRUBBER ==================== -->
 <div class="scrubber-bar" id="scrubber"></div>
 
+<!-- ==================== BUILT-IN USER MANUAL & LANDMARK GUIDE MODAL ==================== -->
 <div class="modal-backdrop" id="manualModal">
   <div class="manual-window">
     <div class="manual-header">
-      <h2>Peri's Scope Orbifold Explorer v40 — Montreux II Transcription &amp; Touch Guide</h2>
+      <h2>Peri's Scope Orbifold Explorer v42 — Varied Comping &amp; iPhone Guide</h2>
       <div class="manual-actions">
         <button class="primary" onclick="window.print()">Print / PDF</button>
         <button id="btnCloseManual">Close</button>
@@ -440,14 +670,14 @@
     </div>
     <div class="manual-body">
       <div>
-        <h3>iPhone &amp; Touch Controls</h3>
+        <h3>Varied Bill Evans Comping Rhythms &amp; iPhone Gestures</h3>
         <table class="manual-table">
-          <thead><tr><th>Gesture</th><th>Action</th></tr></thead>
+          <thead><tr><th>Feature / Gesture</th><th>Behavior</th></tr></thead>
           <tbody>
-            <tr><td><strong>1-Finger Drag on 3D Canvas</strong></td><td>Orbit the 3D/4D orbifold geometry in real time.</td></tr>
-            <tr><td><strong>2-Finger Pinch / Drag</strong></td><td>Pinch to zoom (0.4x–4.5x) or drag with two fingers to pan.</td></tr>
-            <tr><td><strong>Bottom Measure Strip</strong></td><td>Swipe horizontally and tap any measure pill (1–72) to jump immediately.</td></tr>
-            <tr><td><strong>Audition Keyboard</strong></td><td>Tap or slide across keys for smooth glissando auditioning.</td></tr>
+            <tr><td><strong>Comp: Varied (Evans)</strong></td><td>Alternates Charleston (<code>1 &amp; 2&amp;</code>), Red Garland/Evans <code>&amp; of 2 &amp; beat 4</code>, anticipations (<code>1&amp; &amp; 3</code>), and 3-beat cross-rhythms across the 72 bars.</td></tr>
+            <tr><td><strong>iPhone 1-Finger Drag</strong></td><td>Orbit the 3D/4D orbifold geometry smoothly in real time.</td></tr>
+            <tr><td><strong>iPhone 2-Finger Pinch</strong></td><td>Pinch to zoom (<code>0.4x–4.5x</code>) or drag with two fingers to pan.</td></tr>
+            <tr><td><strong>Hide HUD Button</strong></td><td>Collapses the harmonic text card on the 3D stage so the full prism is unobstructed.</td></tr>
           </tbody>
         </table>
       </div>
@@ -468,16 +698,21 @@
     </div>
   </div>
 </div>
-<!-- ==================== END OF PART 2 OF 5 (v40) ==================== -->
-<!-- ==================== PART 3 OF 5: RIFF BANK & MEASURES 1–26 (INTRO + HEAD) (v40) ==================== -->
+<!-- ==================== END OF PART 2 OF 5 (v42) ==================== -->
+<!-- ==================== PART 3 OF 5: RIFF BANK & MEASURES 1–26 (VARIED COMPING) (v42) ==================== -->
 <script>
 (() => {
   "use strict";
 
+  // ==================== 1. PITCH & FREQUENCY CONVERSION UTILITIES ====================
   const NOTE_NAMES = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
   const midiToName = m => NOTE_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
   const midiToFreq = m => 440 * Math.pow(2, (m - 69) / 12);
 
+  /**
+   * Parses scientific pitch strings (e.g., "F3", "Bb4", "C#5") or raw MIDI integers (21–108)
+   * into MIDI note numbers for the Live Bar Editor.
+   */
   function nameToMidi(str) {
     const clean = str.trim();
     if (!clean) return null;
@@ -495,8 +730,8 @@
     return (oct + 1) * 12 + semi;
   }
 
-  // ==================== IDIOMATIC BILL EVANS TUPLET & MOTIF BANK ====================
-  // Format: [slot (0..7), midiNote, velocity, quarterBeatOffset (0..1 for triplets/quintuplets)]
+  // ==================== 2. IDIOMATIC BILL EVANS TUPLET & MOTIF BANK ====================
+  // Event tuple format: [8thSlot (0..7), midiNote, velocity (0..1), quarterBeatOffset (0..1)]
   const EVANS_RIFF_BANK = {
     intro_bar1:       { label: "Unison Quarter-Note Triplet Intro — Bar 1",    notes: [[0,74,0.88,0],[0,76,0.84,0.667],[2,77,0.90,0.333]] },
     intro_bar2:       { label: "Unison Quarter-Note Triplet Intro — Bar 2",    notes: [[0,79,0.90,0],[0,76,0.85,0.667],[2,72,0.88,0.333],[5,71,0.82,0],[7,72,0.86,0]] },
@@ -525,93 +760,110 @@
 
   const riff = key => EVANS_RIFF_BANK[key];
 
-  // ==================== EXACT 72-MEASURE "PERI'S SCOPE" SCORE (PART A: mm. 1–26) ====================
+  // ==================== 3. EXACT 72-MEASURE "PERI'S SCOPE" SCORE (PART A: mm. 1–26) ====================
+  // Comping `hits` arrays use 8th-note slots (0=1, 1=1&, 2=2, 3=2&, 4=3, 5=3&, 6=4, 7=4&)
+  // Varied across Charleston [0,3], Garland/Evans [3,6], Anticipations [1,4] / [1,5], and Cross-Rhythm [0,3,6]
   const MEASURES = [
-    // --- 2-BAR INTRO (mm. 1-2) ---
+    // --- 2-BAR INTRO (mm. 1–2): Unaccompanied Unison Quarter-Note Triplets ---
     { m: 1, sec: "2-BAR INTRO", ch: "N.C. (Unison Intro)", r: 0, tacet: true, formA: [], formB: [], bass: [], hits: [], sync: 2, motif: riff("intro_bar1").label, solo: riff("intro_bar1").notes },
     { m: 2, sec: "2-BAR INTRO", ch: "N.C. (Pickup)",       r: 7, tacet: true, formA: [], formB: [], bass: [], hits: [], sync: 3, motif: riff("intro_bar2").label, solo: riff("intro_bar2").notes },
 
-    // --- HEAD (mm. 3-26, p. 5 & p. 6) ---
-    { m: 3,  sec: "HEAD", ch: "Dm7 G7",     r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: "Head m.3 — Dm7 G7 Opening",            solo: [[0,74],[2,76],[3,77],[4,79],[6,76],[7,72]] },
-    { m: 4,  sec: "HEAD", ch: "Em7 Am7",    r: 4,  formA: [55,62,67,71], formB: [55,60,64,67], bass: [40,45], hits: [0,4], sync: 2, motif: "Head m.4 — Em7 (No 9th) → Am7",        solo: [[0,71],[4,72],[6,74],[7,76]] },
-    { m: 5,  sec: "HEAD", ch: "Dm7 G13",    r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 3, motif: "Head m.5 — Dm7 G13 Triplet Turn",      solo: [[0,77],[2,79],[2,81,0.82,0.333],[2,79,0.84,0.667],[4,76],[6,74],[7,76]] },
-    { m: 6,  sec: "HEAD", ch: "Em7 A7",     r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,4], sync: 2, motif: "Head m.6 — Em7 A7 Apex",               solo: [[0,79],[4,81],[6,79],[7,76]] },
-    { m: 7,  sec: "HEAD", ch: "Dm9 G13",    r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 3, motif: "Head m.7 — Dm9 G13 Stepwise",          solo: [[0,77],[2,76],[4,74],[4,76,0.80,0.333],[4,74,0.82,0.667],[6,72],[7,71]] },
-    { m: 8,  sec: "HEAD", ch: "C6",         r: 0,  formA: [52,57,62,67], formB: [57,60,64,67], bass: [36,43], hits: [0,4], sync: 1, motif: "Head m.8 — First Tonic C6 Arrival",    solo: [[0,72],[4,74],[6,76],[7,79]] },
-    { m: 9,  sec: "HEAD", ch: "E13 E+7",    r: 4,  formA: [56,61,62,66], formB: [56,60,62,66], bass: [40,44], hits: [0,4], sync: 3, editorial: true, pole: true, motif: "Head m.9 — E13 → E+7 Augmented Lift", solo: [[0,80],[2,83],[4,84],[6,83],[7,80]] },
-    { m: 10, sec: "HEAD", ch: "E7 E7b5",    r: 4,  formA: [56,62,64,68], formB: [56,62,64,70], bass: [40,46], hits: [0,4], sync: 3, editorial: true, motif: "Head m.10 — E7 → E7b5 Chromatic",      solo: [[0,83],[2,86],[4,85],[6,83],[7,80]] },
-    { m: 11, sec: "HEAD", ch: "Dm7 G13",    r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: "Head m.11 — Dm7 G13",                  solo: [[0,77],[2,79],[4,81],[6,76],[7,72]] },
-    { m: 12, sec: "HEAD", ch: "Em7 Am7",    r: 4,  formA: [55,62,67,71], formB: [55,60,64,67], bass: [40,45], hits: [0,4], sync: 2, motif: "Head m.12 — Em7 Am7",                  solo: [[0,71],[4,72],[6,74],[7,76]] },
-    { m: 13, sec: "HEAD", ch: "Dm9 G13",    r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 3, motif: "Head m.13 — Dm9 G13 Triplet",          solo: [[0,77],[2,79],[4,81],[4,83,0.84,0.333],[4,81,0.82,0.667],[6,79]] },
-    { m: 14, sec: "HEAD", ch: "Gm9/C C7",   r: 0,  formA: [53,58,62,69], formB: [58,64,67,70], bass: [36,48], hits: [0,4], sync: 2, editorial: true, motif: "Head m.14 — Gm9/C → C7 Secondary ii–V", solo: [[0,81],[4,79],[6,77],[7,76]] },
+    // --- HEAD (mm. 3–26, pp. 5–6): Melodic Theme with Syncopated Bill Evans Comping ---
+    { m: 3,  sec: "HEAD", ch: "Dm7 G7",     r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,3],   sync: 2, motif: "Head m.3 — Dm7 G7 (Charleston Comp)",      solo: [[0,74],[2,76],[3,77],[4,79],[6,76],[7,72]] },
+    { m: 4,  sec: "HEAD", ch: "Em7 Am7",    r: 4,  formA: [55,62,67,71], formB: [55,60,64,67], bass: [40,45], hits: [3,6],   sync: 3, motif: "Head m.4 — Em7 → Am7 (&-of-2 & 4 Comp)",    solo: [[0,71],[4,72],[6,74],[7,76]] },
+    { m: 5,  sec: "HEAD", ch: "Dm7 G13",    r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [1,4],   sync: 3, motif: "Head m.5 — Dm7 G13 (&-of-1 Anticipation)",   solo: [[0,77],[2,79],[2,81,0.82,0.333],[2,79,0.84,0.667],[4,76],[6,74],[7,76]] },
+    { m: 6,  sec: "HEAD", ch: "Em7 A7",     r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,3,6], sync: 3, motif: "Head m.6 — Em7 A7 (3-Beat Push Apex)",      solo: [[0,79],[4,81],[6,79],[7,76]] },
+    { m: 7,  sec: "HEAD", ch: "Dm9 G13",    r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [1,5],   sync: 3, motif: "Head m.7 — Dm9 G13 Displaced Offbeats",    solo: [[0,77],[2,76],[4,74],[4,76,0.80,0.333],[4,74,0.82,0.667],[6,72],[7,71]] },
+    { m: 8,  sec: "HEAD", ch: "C6",         r: 0,  formA: [52,57,62,67], formB: [57,60,64,67], bass: [36,43], hits: [0,3],   sync: 2, motif: "Head m.8 — Tonic C6 Charleston Arrival",   solo: [[0,72],[4,74],[6,76],[7,79]] },
+    { m: 9,  sec: "HEAD", ch: "E13 E+7",    r: 4,  formA: [56,61,62,66], formB: [56,60,62,66], bass: [40,44], hits: [0,4,7], sync: 3, editorial: true, pole: true, motif: "Head m.9 — E13 → E+7 Augmented Lift", solo: [[0,80],[2,83],[4,84],[6,83],[7,80]] },
+    { m: 10, sec: "HEAD", ch: "E7 E7b5",    r: 4,  formA: [56,62,64,68], formB: [56,62,64,70], bass: [40,46], hits: [3,6],   sync: 3, editorial: true, motif: "Head m.10 — E7 → E7b5 Chromatic",      solo: [[0,83],[2,86],[4,85],[6,83],[7,80]] },
+    { m: 11, sec: "HEAD", ch: "Dm7 G13",    r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,3],   sync: 2, motif: "Head m.11 — Dm7 G13 Charleston",           solo: [[0,77],[2,79],[4,81],[6,76],[7,72]] },
+    { m: 12, sec: "HEAD", ch: "Em7 Am7",    r: 4,  formA: [55,62,67,71], formB: [55,60,64,67], bass: [40,45], hits: [1,5],   sync: 3, motif: "Head m.12 — Em7 Am7 Offbeat Push",         solo: [[0,71],[4,72],[6,74],[7,76]] },
+    { m: 13, sec: "HEAD", ch: "Dm9 G13",    r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,3],   sync: 3, motif: "Head m.13 — Dm9 G13 Triplet",              solo: [[0,77],[2,79],[4,81],[4,83,0.84,0.333],[4,81,0.82,0.667],[6,79]] },
+    { m: 14, sec: "HEAD", ch: "Gm9/C C7",   r: 0,  formA: [53,58,62,69], formB: [58,64,67,70], bass: [36,48], hits: [0,4,7], sync: 2, editorial: true, motif: "Head m.14 — Gm9/C → C7 Secondary ii–V", solo: [[0,81],[4,79],[6,77],[7,76]] },
     { m: 15, sec: "HEAD", ch: "Fmaj7",      r: 5,  formA: [52,57,60,67], formB: [57,60,64,67], bass: [41,48], hits: [0,3,6], sync: 3, editorial: true, motif: "Head m.15 — Cross-Rhythm Planing Start", solo: [[0,76],[3,79],[6,81]] },
     { m: 16, sec: "HEAD", ch: "B+7",        r: 11, formA: [51,55,59,63], formB: [57,61,65,69], bass: [47,43], hits: [1,4,7], sync: 3, editorial: true, pole: true, motif: "Head m.16 — B+7 Cross-Rhythm Planing", solo: [[1,79],[4,79],[7,75]] },
     { m: 17, sec: "HEAD", ch: "Bb+7",       r: 10, formA: [50,54,58,62], formB: [56,60,64,68], bass: [46,42], hits: [2,5],   sync: 3, editorial: true, pole: true, motif: "Head m.17 — Bb+7 Cross-Rhythm Planing", solo: [[2,78],[5,78],[7,74]] },
     { m: 18, sec: "HEAD", ch: "A+7",        r: 9,  formA: [49,53,57,61], formB: [55,59,63,67], bass: [45,41], hits: [0,3,6], sync: 3, editorial: true, pole: true, motif: "Head m.18 — A+7 Cross-Rhythm Resolve", solo: [[0,77],[3,77],[6,73],[7,71]] },
-    { m: 19, sec: "HEAD", ch: "Dm7 G7",     r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: "Head m.19 — Dm7 G7 Return",            solo: [[0,74],[2,76],[3,77],[4,79],[6,76],[7,72]] },
-    { m: 20, sec: "HEAD", ch: "Em7 Am7",    r: 4,  formA: [55,62,67,71], formB: [55,60,64,67], bass: [40,45], hits: [0,4], sync: 2, motif: "Head m.20 — Em7 Am7",                  solo: [[0,71],[4,72],[6,74],[7,76]] },
-    { m: 21, sec: "HEAD", ch: "Dm7 G7",     r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: "Head m.21 — Dm7 G7 Syncopation",       solo: [[0,77],[2,79],[4,81],[6,79],[7,77]] },
-    { m: 22, sec: "HEAD", ch: "Em7b5 A7",   r: 4,  formA: [55,58,62,67], formB: [55,61,65,67], bass: [40,45], hits: [0,4], sync: 3, editorial: true, motif: "Head m.22 — Em7b5 → A7 Minor ii–V", solo: [[0,76],[4,79],[6,77],[7,76]] },
-    { m: 23, sec: "HEAD", ch: "Dm9",        r: 2,  formA: [53,60,64,69], formB: [60,64,65,69], bass: [38,45], hits: [0,3], sync: 2, motif: "Head m.23 — Dm9 Cadential Setup",      solo: [[0,74],[2,76],[4,77],[6,79],[7,81]] },
-    { m: 24, sec: "HEAD", ch: "G11",        r: 7,  formA: [53,57,60,62], formB: [55,60,62,67], bass: [43,50], hits: [0,4], sync: 2, motif: "Head m.24 — G11 Dominant Suspension",  solo: [[0,83],[2,81],[4,79],[6,77],[7,76]] },
-    { m: 25, sec: "HEAD", ch: "C/G (Break)",r: 0,  formA: [55,60,64,67], formB: [55,60,64,71], bass: [43],    hits: [0],   sync: 3, editorial: true, motif: riff("solo_break_m25").label, solo: riff("solo_break_m25").notes },
+    { m: 19, sec: "HEAD", ch: "Dm7 G7",     r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [1,4],   sync: 3, motif: "Head m.19 — Dm7 G7 Return",                solo: [[0,74],[2,76],[3,77],[4,79],[6,76],[7,72]] },
+    { m: 20, sec: "HEAD", ch: "Em7 Am7",    r: 4,  formA: [55,62,67,71], formB: [55,60,64,67], bass: [40,45], hits: [3,6],   sync: 3, motif: "Head m.20 — Em7 Am7 (&-of-2 & 4)",         solo: [[0,71],[4,72],[6,74],[7,76]] },
+    { m: 21, sec: "HEAD", ch: "Dm7 G7",     r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,3],   sync: 2, motif: "Head m.21 — Dm7 G7 Syncopation",           solo: [[0,77],[2,79],[4,81],[6,79],[7,77]] },
+    { m: 22, sec: "HEAD", ch: "Em7b5 A7",   r: 4,  formA: [55,58,62,67], formB: [55,61,65,67], bass: [40,45], hits: [1,5],   sync: 3, editorial: true, motif: "Head m.22 — Em7b5 → A7 Minor ii–V", solo: [[0,76],[4,79],[6,77],[7,76]] },
+    { m: 23, sec: "HEAD", ch: "Dm9",        r: 2,  formA: [53,60,64,69], formB: [60,64,65,69], bass: [38,45], hits: [0,3],   sync: 2, motif: "Head m.23 — Dm9 Cadential Setup",          solo: [[0,74],[2,76],[4,77],[6,79],[7,81]] },
+    { m: 24, sec: "HEAD", ch: "G11",        r: 7,  formA: [53,57,60,62], formB: [55,60,62,67], bass: [43,50], hits: [1,4,7], sync: 3, motif: "Head m.24 — G11 Dominant Suspension",      solo: [[0,83],[2,81],[4,79],[6,77],[7,76]] },
+    { m: 25, sec: "HEAD", ch: "C/G (Break)",r: 0,  formA: [55,60,64,67], formB: [55,60,64,71], bass: [43],    hits: [0],     sync: 3, editorial: true, motif: riff("solo_break_m25").label, solo: riff("solo_break_m25").notes },
     { m: 26, sec: "HEAD", ch: "N.C. (Break)",r: 0, tacet: true, formA: [], formB: [], bass: [], hits: [], sync: 3, editorial: true, motif: riff("solo_break_m26").label, solo: riff("solo_break_m26").notes },
-<!-- ==================== END OF PART 3 OF 5 (v40) ==================== -->
-<!-- ==================== PART 4 OF 5: MEASURES 27–72, ORBIFOLD GEOMETRY & SALAMANDER GRAND ENGINE (v40) ==================== -->
-    // --- SOLO CHORUS 1 (mm. 27-50, p. 6 & p. 7) ---
-    { m: 27, sec: "SOLO CHORUS 1", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
-    { m: 28, sec: "SOLO CHORUS 1", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,4], sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
-    { m: 29, sec: "SOLO CHORUS 1", ch: "Dm7 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 3, motif: riff("dm7_g13_16ths").label,   solo: riff("dm7_g13_16ths").notes },
-    { m: 30, sec: "SOLO CHORUS 1", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,4], sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
-    { m: 31, sec: "SOLO CHORUS 1", ch: "Dm9 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: riff("dm9_g13_cascade").label, solo: riff("dm9_g13_cascade").notes },
-    { m: 32, sec: "SOLO CHORUS 1", ch: "C6",           r: 0,  formA: [52,57,62,67], formB: [57,60,64,67], bass: [36,43], hits: [0,4], sync: 2, motif: riff("c6_quint").label,        solo: riff("c6_quint").notes },
-    { m: 33, sec: "SOLO CHORUS 1", ch: "E7alt",        r: 4,  formA: [56,62,64,68], formB: [56,60,62,68], bass: [40,46], hits: [0,4], sync: 3, motif: riff("e7alt_line").label,      solo: riff("e7alt_line").notes },
-    { m: 34, sec: "SOLO CHORUS 1", ch: "E7alt (%)",    r: 4,  formA: [56,62,64,68], formB: [56,60,62,68], bass: [40,46], hits: [0,4], sync: 3, motif: riff("e7alt_line").label,      solo: riff("e7alt_line").notes },
-    { m: 35, sec: "SOLO CHORUS 1", ch: "Dm7 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
-    { m: 36, sec: "SOLO CHORUS 1", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,4], sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
-    { m: 37, sec: "SOLO CHORUS 1", ch: "Dm9 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 3, motif: riff("dm7_g13_16ths").label,   solo: riff("dm7_g13_16ths").notes },
-    { m: 38, sec: "SOLO CHORUS 1", ch: "Gm9/C C13",    r: 0,  formA: [53,58,62,69], formB: [58,64,67,69], bass: [36,48], hits: [0,4], sync: 2, editorial: true, motif: riff("gm9_c13_back").label, solo: riff("gm9_c13_back").notes },
-    { m: 39, sec: "SOLO CHORUS 1", ch: "Fmaj7",        r: 5,  formA: [52,57,60,67], formB: [57,60,64,67], bass: [41,48], hits: [0,3], sync: 2, editorial: true, motif: riff("fmaj7_launch").label, solo: riff("fmaj7_launch").notes },
-    { m: 40, sec: "SOLO CHORUS 1", ch: "B+7",          r: 11, formA: [51,55,59,63], formB: [57,61,65,69], bass: [47,43], hits: [1,5], sync: 3, editorial: true, pole: true, motif: riff("bplus_plane").label, solo: riff("bplus_plane").notes },
-    { m: 41, sec: "SOLO CHORUS 1", ch: "Bb+7",         r: 10, formA: [50,54,58,62], formB: [56,60,64,68], bass: [46,42], hits: [1,5], sync: 3, editorial: true, pole: true, motif: riff("bbplus_plane").label, solo: riff("bbplus_plane").notes },
-    { m: 42, sec: "SOLO CHORUS 1", ch: "A+7",          r: 9,  formA: [49,53,57,61], formB: [55,59,63,67], bass: [45,41], hits: [1,5], sync: 3, editorial: true, pole: true, motif: riff("aplus_plane").label, solo: riff("aplus_plane").notes },
-    { m: 43, sec: "SOLO CHORUS 1", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
-    { m: 44, sec: "SOLO CHORUS 1", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,4], sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
-    { m: 45, sec: "SOLO CHORUS 1", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 3, motif: riff("dm7_g13_16ths").label,   solo: riff("dm7_g13_16ths").notes },
-    { m: 46, sec: "SOLO CHORUS 1", ch: "Em7b5 A7",     r: 4,  formA: [55,58,62,67], formB: [55,61,65,67], bass: [40,45], hits: [0,4], sync: 3, editorial: true, motif: riff("em7b5_a7_minor").label, solo: riff("em7b5_a7_minor").notes },
-    { m: 47, sec: "SOLO CHORUS 1", ch: "Dm9",          r: 2,  formA: [53,60,64,69], formB: [60,64,65,69], bass: [38,45], hits: [0,3], sync: 2, motif: riff("dm9_pedal").label,       solo: riff("dm9_pedal").notes },
-    { m: 48, sec: "SOLO CHORUS 1", ch: "G7alt (Abm6)", r: 7,  formA: [53,56,60,63], formB: [59,63,68,72], bass: [43,49], hits: [0,4], sync: 3, editorial: true, motif: riff("g7alt_abm6_m48").label, solo: riff("g7alt_abm6_m48").notes },
-    { m: 49, sec: "SOLO CHORUS 1", ch: "C6 Dm9",       r: 0,  formA: [52,57,62,67], formB: [53,60,64,69], bass: [36,38], hits: [0,4], sync: 2, motif: riff("c6_dm9_turn").label,     solo: riff("c6_dm9_turn").notes },
-    { m: 50, sec: "SOLO CHORUS 1", ch: "C6 A7alt",     r: 0,  formA: [52,57,62,67], formB: [55,60,61,65], bass: [36,45], hits: [0,4], sync: 3, motif: riff("c6_a7alt_turn").label,   solo: riff("c6_a7alt_turn").notes },
+<!-- ==================== END OF PART 3 OF 5 (v42) ==================== -->
+<!-- ==================== PART 4 OF 5: MEASURES 27–72, COMPING GROOVE RESOLVER & SALAMANDER ENGINE (v42) ==================== -->
+    // --- SOLO CHORUS 1 (mm. 27–50, pp. 6–7): Varied Comping & Evans Motif Bank ---
+    { m: 27, sec: "SOLO CHORUS 1", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,3],   sync: 2, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
+    { m: 28, sec: "SOLO CHORUS 1", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [3,6],   sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
+    { m: 29, sec: "SOLO CHORUS 1", ch: "Dm7 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [1,4],   sync: 3, motif: riff("dm7_g13_16ths").label,   solo: riff("dm7_g13_16ths").notes },
+    { m: 30, sec: "SOLO CHORUS 1", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,3,6], sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
+    { m: 31, sec: "SOLO CHORUS 1", ch: "Dm9 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [1,5],   sync: 3, motif: riff("dm9_g13_cascade").label, solo: riff("dm9_g13_cascade").notes },
+    { m: 32, sec: "SOLO CHORUS 1", ch: "C6",           r: 0,  formA: [52,57,62,67], formB: [57,60,64,67], bass: [36,43], hits: [0,3],   sync: 2, motif: riff("c6_quint").label,        solo: riff("c6_quint").notes },
+    { m: 33, sec: "SOLO CHORUS 1", ch: "E7alt",        r: 4,  formA: [56,62,64,68], formB: [56,60,62,68], bass: [40,46], hits: [0,4,7], sync: 3, motif: riff("e7alt_line").label,      solo: riff("e7alt_line").notes },
+    { m: 34, sec: "SOLO CHORUS 1", ch: "E7alt (%)",    r: 4,  formA: [56,62,64,68], formB: [56,60,62,68], bass: [40,46], hits: [3,6],   sync: 3, motif: riff("e7alt_line").label,      solo: riff("e7alt_line").notes },
+    { m: 35, sec: "SOLO CHORUS 1", ch: "Dm7 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,3],   sync: 2, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
+    { m: 36, sec: "SOLO CHORUS 1", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [1,5],   sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
+    { m: 37, sec: "SOLO CHORUS 1", ch: "Dm9 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,3],   sync: 3, motif: riff("dm7_g13_16ths").label,   solo: riff("dm7_g13_16ths").notes },
+    { m: 38, sec: "SOLO CHORUS 1", ch: "Gm9/C C13",    r: 0,  formA: [53,58,62,69], formB: [58,64,67,69], bass: [36,48], hits: [0,4,7], sync: 2, editorial: true, motif: riff("gm9_c13_back").label, solo: riff("gm9_c13_back").notes },
+    { m: 39, sec: "SOLO CHORUS 1", ch: "Fmaj7",        r: 5,  formA: [52,57,60,67], formB: [57,60,64,67], bass: [41,48], hits: [0,3,6], sync: 3, editorial: true, motif: riff("fmaj7_launch").label, solo: riff("fmaj7_launch").notes },
+    { m: 40, sec: "SOLO CHORUS 1", ch: "B+7",          r: 11, formA: [51,55,59,63], formB: [57,61,65,69], bass: [47,43], hits: [1,4,7], sync: 3, editorial: true, pole: true, motif: riff("bplus_plane").label, solo: riff("bplus_plane").notes },
+    { m: 41, sec: "SOLO CHORUS 1", ch: "Bb+7",         r: 10, formA: [50,54,58,62], formB: [56,60,64,68], bass: [46,42], hits: [2,5],   sync: 3, editorial: true, pole: true, motif: riff("bbplus_plane").label, solo: riff("bbplus_plane").notes },
+    { m: 42, sec: "SOLO CHORUS 1", ch: "A+7",          r: 9,  formA: [49,53,57,61], formB: [55,59,63,67], bass: [45,41], hits: [0,3,6], sync: 3, editorial: true, pole: true, motif: riff("aplus_plane").label, solo: riff("aplus_plane").notes },
+    { m: 43, sec: "SOLO CHORUS 1", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [1,4],   sync: 3, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
+    { m: 44, sec: "SOLO CHORUS 1", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [3,6],   sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
+    { m: 45, sec: "SOLO CHORUS 1", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,3],   sync: 3, motif: riff("dm7_g13_16ths").label,   solo: riff("dm7_g13_16ths").notes },
+    { m: 46, sec: "SOLO CHORUS 1", ch: "Em7b5 A7",     r: 4,  formA: [55,58,62,67], formB: [55,61,65,67], bass: [40,45], hits: [1,5],   sync: 3, editorial: true, motif: riff("em7b5_a7_minor").label, solo: riff("em7b5_a7_minor").notes },
+    { m: 47, sec: "SOLO CHORUS 1", ch: "Dm9",          r: 2,  formA: [53,60,64,69], formB: [60,64,65,69], bass: [38,45], hits: [0,3],   sync: 2, motif: riff("dm9_pedal").label,       solo: riff("dm9_pedal").notes },
+    { m: 48, sec: "SOLO CHORUS 1", ch: "G7alt (Abm6)", r: 7,  formA: [53,56,60,63], formB: [59,63,68,72], bass: [43,49], hits: [3,6],   sync: 3, editorial: true, motif: riff("g7alt_abm6_m48").label, solo: riff("g7alt_abm6_m48").notes },
+    { m: 49, sec: "SOLO CHORUS 1", ch: "C6 Dm9",       r: 0,  formA: [52,57,62,67], formB: [53,60,64,69], bass: [36,38], hits: [0,3],   sync: 2, motif: riff("c6_dm9_turn").label,     solo: riff("c6_dm9_turn").notes },
+    { m: 50, sec: "SOLO CHORUS 1", ch: "C6 A7alt",     r: 0,  formA: [52,57,62,67], formB: [55,60,61,65], bass: [36,45], hits: [1,4,7], sync: 3, motif: riff("c6_a7alt_turn").label,   solo: riff("c6_a7alt_turn").notes },
 
-    // --- SOLO CHORUS 2 (mm. 51-72, p. 8) ---
-    { m: 51, sec: "SOLO CHORUS 2", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
-    { m: 52, sec: "SOLO CHORUS 2", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,4], sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
-    { m: 53, sec: "SOLO CHORUS 2", ch: "Dm7 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 3, motif: riff("dm7_g13_16ths").label,   solo: riff("dm7_g13_16ths").notes },
-    { m: 54, sec: "SOLO CHORUS 2", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,4], sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
-    { m: 55, sec: "SOLO CHORUS 2", ch: "Dm9 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: riff("dm9_g13_cascade").label, solo: riff("dm9_g13_cascade").notes },
-    { m: 56, sec: "SOLO CHORUS 2", ch: "C6",           r: 0,  formA: [52,57,62,67], formB: [57,60,64,67], bass: [36,43], hits: [0,4], sync: 2, motif: riff("c6_quint").label,        solo: riff("c6_quint").notes },
-    { m: 57, sec: "SOLO CHORUS 2", ch: "E7alt (C+→D+)",r: 4,  formA: [48,52,56,60], formB: [50,54,58,62], bass: [40,44], hits: [0,4], sync: 3, editorial: true, pole: true, motif: riff("pole_climb_m57").label, solo: riff("pole_climb_m57").notes },
-    { m: 58, sec: "SOLO CHORUS 2", ch: "E7alt (E+→F#+)",r: 4, formA: [52,56,60,64], formB: [54,58,62,66], bass: [44,46], hits: [0,4], sync: 3, editorial: true, pole: true, motif: riff("pole_climb_m58").label, solo: riff("pole_climb_m58").notes },
-    { m: 59, sec: "SOLO CHORUS 2", ch: "Dm7 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
-    { m: 60, sec: "SOLO CHORUS 2", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,4], sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
-    { m: 61, sec: "SOLO CHORUS 2", ch: "Dm9 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 3, motif: riff("dm7_g13_16ths").label,   solo: riff("dm7_g13_16ths").notes },
-    { m: 62, sec: "SOLO CHORUS 2", ch: "Gm9/C C13",    r: 0,  formA: [53,58,62,69], formB: [58,64,67,69], bass: [36,48], hits: [0,4], sync: 2, editorial: true, motif: riff("gm9_c13_back").label, solo: riff("gm9_c13_back").notes },
-    { m: 63, sec: "SOLO CHORUS 2", ch: "Fmaj7",        r: 5,  formA: [52,57,60,67], formB: [57,60,64,67], bass: [41,48], hits: [0,3], sync: 2, editorial: true, motif: riff("fmaj7_launch").label, solo: riff("fmaj7_launch").notes },
-    { m: 64, sec: "SOLO CHORUS 2", ch: "B+7",          r: 11, formA: [51,55,59,63], formB: [57,61,65,69], bass: [47,43], hits: [1,5], sync: 3, editorial: true, pole: true, motif: riff("bplus_plane").label, solo: riff("bplus_plane").notes },
-    { m: 65, sec: "SOLO CHORUS 2", ch: "Bb+7",         r: 10, formA: [50,54,58,62], formB: [56,60,64,68], bass: [46,42], hits: [1,5], sync: 3, editorial: true, pole: true, motif: riff("bbplus_plane").label, solo: riff("bbplus_plane").notes },
-    { m: 66, sec: "SOLO CHORUS 2", ch: "A+7",          r: 9,  formA: [49,53,57,61], formB: [55,59,63,67], bass: [45,41], hits: [1,5], sync: 3, editorial: true, pole: true, motif: riff("aplus_plane").label, solo: riff("aplus_plane").notes },
-    { m: 67, sec: "SOLO CHORUS 2", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 2, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
-    { m: 68, sec: "SOLO CHORUS 2", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,4], sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
-    { m: 69, sec: "SOLO CHORUS 2", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,4], sync: 3, motif: riff("dm7_g13_16ths").label,   solo: riff("dm7_g13_16ths").notes },
-    { m: 70, sec: "SOLO CHORUS 2", ch: "Em7b5 A7",     r: 4,  formA: [55,58,62,67], formB: [55,61,65,67], bass: [40,45], hits: [0,4], sync: 3, editorial: true, motif: riff("em7b5_a7_minor").label, solo: riff("em7b5_a7_minor").notes },
-    { m: 71, sec: "SOLO CHORUS 2", ch: "Dm9",          r: 2,  formA: [53,60,64,69], formB: [60,64,65,69], bass: [38,45], hits: [0,3], sync: 2, motif: riff("dm9_pedal").label,       solo: riff("dm9_pedal").notes },
-    { m: 72, sec: "SOLO CHORUS 2", ch: "G9",           r: 7,  formA: [53,57,60,62], formB: [59,62,65,69], bass: [43,50], hits: [0,4], sync: 2, motif: riff("coda_g9_m72").label,     solo: riff("coda_g9_m72").notes }
+    // --- SOLO CHORUS 2 (mm. 51–72, p. 8): Climax & Ascending Augmented Triads ---
+    { m: 51, sec: "SOLO CHORUS 2", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,3],   sync: 2, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
+    { m: 52, sec: "SOLO CHORUS 2", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [3,6],   sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
+    { m: 53, sec: "SOLO CHORUS 2", ch: "Dm7 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [1,4],   sync: 3, motif: riff("dm7_g13_16ths").label,   solo: riff("dm7_g13_16ths").notes },
+    { m: 54, sec: "SOLO CHORUS 2", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [0,3,6], sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
+    { m: 55, sec: "SOLO CHORUS 2", ch: "Dm9 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [1,5],   sync: 3, motif: riff("dm9_g13_cascade").label, solo: riff("dm9_g13_cascade").notes },
+    { m: 56, sec: "SOLO CHORUS 2", ch: "C6",           r: 0,  formA: [52,57,62,67], formB: [57,60,64,67], bass: [36,43], hits: [0,3],   sync: 2, motif: riff("c6_quint").label,        solo: riff("c6_quint").notes },
+    { m: 57, sec: "SOLO CHORUS 2", ch: "E7alt (C+→D+)",r: 4,  formA: [48,52,56,60], formB: [50,54,58,62], bass: [40,44], hits: [0,3,6], sync: 3, editorial: true, pole: true, motif: riff("pole_climb_m57").label, solo: riff("pole_climb_m57").notes },
+    { m: 58, sec: "SOLO CHORUS 2", ch: "E7alt (E+→F#+)",r: 4, formA: [52,56,60,64], formB: [54,58,62,66], bass: [44,46], hits: [1,4,7], sync: 3, editorial: true, pole: true, motif: riff("pole_climb_m58").label, solo: riff("pole_climb_m58").notes },
+    { m: 59, sec: "SOLO CHORUS 2", ch: "Dm7 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,3],   sync: 2, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
+    { m: 60, sec: "SOLO CHORUS 2", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [1,5],   sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
+    { m: 61, sec: "SOLO CHORUS 2", ch: "Dm9 G13",      r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,3],   sync: 3, motif: riff("dm7_g13_16ths").label,   solo: riff("dm7_g13_16ths").notes },
+    { m: 62, sec: "SOLO CHORUS 2", ch: "Gm9/C C13",    r: 0,  formA: [53,58,62,69], formB: [58,64,67,69], bass: [36,48], hits: [0,4,7], sync: 2, editorial: true, motif: riff("gm9_c13_back").label, solo: riff("gm9_c13_back").notes },
+    { m: 63, sec: "SOLO CHORUS 2", ch: "Fmaj7",        r: 5,  formA: [52,57,60,67], formB: [57,60,64,67], bass: [41,48], hits: [0,3,6], sync: 3, editorial: true, motif: riff("fmaj7_launch").label, solo: riff("fmaj7_launch").notes },
+    { m: 64, sec: "SOLO CHORUS 2", ch: "B+7",          r: 11, formA: [51,55,59,63], formB: [57,61,65,69], bass: [47,43], hits: [1,4,7], sync: 3, editorial: true, pole: true, motif: riff("bplus_plane").label, solo: riff("bplus_plane").notes },
+    { m: 65, sec: "SOLO CHORUS 2", ch: "Bb+7",         r: 10, formA: [50,54,58,62], formB: [56,60,64,68], bass: [46,42], hits: [2,5],   sync: 3, editorial: true, pole: true, motif: riff("bbplus_plane").label, solo: riff("bbplus_plane").notes },
+    { m: 66, sec: "SOLO CHORUS 2", ch: "A+7",          r: 9,  formA: [49,53,57,61], formB: [55,59,63,67], bass: [45,41], hits: [0,3,6], sync: 3, editorial: true, pole: true, motif: riff("aplus_plane").label, solo: riff("aplus_plane").notes },
+    { m: 67, sec: "SOLO CHORUS 2", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [1,4],   sync: 3, motif: riff("dm7_g7_motif").label,    solo: riff("dm7_g7_motif").notes },
+    { m: 68, sec: "SOLO CHORUS 2", ch: "Em7 A7alt",    r: 4,  formA: [55,62,67,71], formB: [55,60,61,65], bass: [40,45], hits: [3,6],   sync: 3, motif: riff("em7_a7alt_trip").label,  solo: riff("em7_a7alt_trip").notes },
+    { m: 69, sec: "SOLO CHORUS 2", ch: "Dm7 G7",       r: 2,  formA: [53,60,64,69], formB: [59,62,64,69], bass: [38,43], hits: [0,3],   sync: 3, motif: riff("dm7_g13_16ths").label,   solo: riff("dm7_g13_16ths").notes },
+    { m: 70, sec: "SOLO CHORUS 2", ch: "Em7b5 A7",     r: 4,  formA: [55,58,62,67], formB: [55,61,65,67], bass: [40,45], hits: [1,5],   sync: 3, editorial: true, motif: riff("em7b5_a7_minor").label, solo: riff("em7b5_a7_minor").notes },
+    { m: 71, sec: "SOLO CHORUS 2", ch: "Dm9",          r: 2,  formA: [53,60,64,69], formB: [60,64,65,69], bass: [38,45], hits: [0,3],   sync: 2, motif: riff("dm9_pedal").label,       solo: riff("dm9_pedal").notes },
+    { m: 72, sec: "SOLO CHORUS 2", ch: "G9",           r: 7,  formA: [53,57,60,62], formB: [59,62,65,69], bass: [43,50], hits: [0,3,6], sync: 3, motif: riff("coda_g9_m72").label,     solo: riff("coda_g9_m72").notes }
   ];
 
   const ORIGINAL_MEASURES = JSON.parse(JSON.stringify(MEASURES));
 
-  // ==================== VOICING & TYMOCZKO ORBIFOLD GEOMETRY ====================
+  // ==================== 4. COMPING RHYTHM RESOLVER & VOICING ENGINE ====================
+  /**
+   * Resolves the 8th-note comping hit slots (0..7) for a measure based on the active
+   * Comping Rhythm selector ("score" varied Evans patterns or fixed groove presets).
+   */
+  function getCompHits(bar) {
+    if (bar.tacet) return [];
+    const style = document.getElementById("compRhythmSelect").value;
+    if (style === "charleston") return [0, 3];             // Beat 1 & the "and" of 2
+    if (style === "and2_4")     return [3, 6];             // Red Garland / Evans "& of 2 & beat 4"
+    if (style === "sync1and3")  return [1, 4];             // "& of 1" anticipation & beat 3
+    if (style === "cross3")     return [0, 3, 6];          // 3-beat cross-rhythm push
+    return (bar.hits && bar.hits.length) ? bar.hits : [0, 3];
+  }
+
+  /** Computes L1 taxicab voice-leading distance in semitones between two equal-length voicings. */
   function l1Distance(a, b) {
     if (!a || !b) return 0;
     const n = Math.min(a.length, b.length);
@@ -620,6 +872,7 @@
     return sum;
   }
 
+  /** Builds a 3-, 4-, or 5-note Bill Evans rootless/drop-2 voicing with automatic A/B voice-leading. */
   function buildVoicing(bar, mode, abPref, prevMidis) {
     if (bar.tacet || !bar.formA || !bar.formA.length) {
       return { notes: [], form: "N.C." };
@@ -648,6 +901,11 @@
     return { notes: base, form };
   }
 
+  // ==================== 5. TYMOCZKO ORBIFOLD GEOMETRY & SET ANALYSIS ====================
+  /**
+   * Computes Z12 pitch-class set, circular semitone step vector, Euclidean distance from the
+   * symmetrical center pole, L1/L2 voice-leading distances, and 3D orbifold coordinates.
+   */
   function analyzeOrbifold(midis, prevMidis) {
     if (!midis || !midis.length) {
       return { pcs: [], steps: [], poleDist: 0, l1: 0, l2: 0, pos: { x: 0, y: 0, z: 0 } };
@@ -687,10 +945,11 @@
     };
   }
 
-  // ==================== SALAMANDER GRAND PIANO + WEBAUDIOFONT STUDIO ENGINE ====================
+  // ==================== 6. SALAMANDER GRAND PIANO + WEBAUDIOFONT STUDIO ENGINE ====================
   let audioCtx = null, dryGain = null, wetGain = null, reverbNode = null, compFilter = null;
   let wafPlayer = null, isLoadingBanks = false;
 
+  // Multi-velocity Salamander Grand Studio Samples (A1 through C7)
   const SALAMANDER_BASE = ["https://tonejs", "github.io/audio/salamander/"].join(".");
   const SALAMANDER_MAP = [
     [33, "A1.mp3"], [36, "C2.mp3"], [42, "Fs2.mp3"], [45, "A2.mp3"],
@@ -700,6 +959,7 @@
   ];
   const salamanderBuffers = new Map();
 
+  // WebAudioFont SoundFont endpoints for alternate pianos, upright bass, and jazz drums
   const WAF_HOST = ["https://surikov", "github.io"].join(".");
   const WAF_SND = WAF_HOST + "/webaudiofontdata/sound/";
   const WAF_BANKS = {
@@ -956,9 +1216,9 @@
     src.connect(filt); filt.connect(env); env.connect(dryGain);
     src.start(t); src.stop(t + 0.4);
   }
-<!-- ==================== END OF PART 4 OF 5 (v40) ==================== -->
-<!-- ==================== PART 5A OF 5: STATE, BAR EDITOR, MUSICXML, MIDI & SCHEDULER (v40) ==================== -->
-  // ==================== STATE & UI REFERENCES ====================
+<!-- ==================== END OF PART 4 OF 5 (v42) ==================== -->
+<!-- ==================== PART 5A OF 5: STATE, BAR EDITOR, EXPORTS & SCHEDULER (v42) ==================== -->
+  // ==================== 7. APPLICATION STATE & CAMERA VIEWPORT ====================
   let currentBarIdx = 0; // Start at Measure 1 (2-Bar Unaccompanied Quarter-Note Triplet Intro)
   let currentSlot = 0;
   let isPlaying = false;
@@ -969,11 +1229,11 @@
   let trailHistory = [];
   let baseOctave = 4;
 
-  // Camera & 4.5x Zoom + Pan state
+  // Camera & 4.5x Zoom + Pan state (1.85x default framing on iPhone, 1.65x on desktop)
   let camMode = "auto";
   let rotY = 0.55;
   let rotX = 0.34;
-  let zoom = 1.65;
+  let zoom = window.innerWidth <= 860 ? 1.85 : 1.65;
   let panX = 0;
   let panY = 0;
   let isDragging = false;
@@ -983,12 +1243,15 @@
 
   // iPhone multi-touch pinch & pan tracking
   let pinchStartDist = 0;
-  let pinchStartZoom = 1.65;
+  let pinchStartZoom = zoom;
   let lastTouchCenter = null;
 
   const canvas = document.getElementById("orbifoldCanvas");
   const ctx = canvas.getContext("2d");
+  document.getElementById("zoomSlider").value = zoom;
+  document.getElementById("lblZoom").textContent = `${zoom.toFixed(2)}x`;
 
+  /** Synchronizes canvas resolution with CSS layout size and Retina DPR. */
   function resizeCanvas() {
     const rect = canvas.parentElement.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
@@ -998,7 +1261,7 @@
   window.addEventListener("resize", resizeCanvas);
   resizeCanvas();
 
-  // ==================== LIVE BAR EDITOR & RIFF PRESET DROPDOWN ====================
+  // ==================== 8. LIVE BAR EDITOR & RIFF PRESET LOADER ====================
   function populateRiffPresets() {
     const sel = document.getElementById("editRiffPresetSelect");
     Object.entries(EVANS_RIFF_BANK).forEach(([key, obj]) => {
@@ -1021,6 +1284,7 @@
     document.getElementById("editRiffPresetSelect").value = "";
   }
 
+  /** Applies custom chord symbols, comping notes, or solo lines edited in the sidebar. */
   function applyBarEdit() {
     const bar = MEASURES[currentBarIdx];
     const chordStr = document.getElementById("editChordInput").value.trim();
@@ -1037,7 +1301,7 @@
       if (parsedComp.length > 0) {
         bar.tacet = false;
         bar.customVoicing = parsedComp;
-        if (!bar.hits || !bar.hits.length) bar.hits = [0, 4];
+        if (!bar.hits || !bar.hits.length) bar.hits = [0, 3];
         if (!bar.bass || !bar.bass.length) bar.bass = [parsedComp[0] - 12, parsedComp[0] - 5];
       }
     }
@@ -1064,7 +1328,7 @@
     updateMeasureDisplay(!isPlaying);
   }
 
-  // ==================== VERIFIED GRAND-STAFF MUSICXML 3.1 & MIDI EXPORTS ====================
+  // ==================== 9. GRAND-STAFF MUSICXML 3.1 & STANDARD MIDI EXPORTS ====================
   function downloadBlob(blob, filename) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -1091,6 +1355,7 @@
     return `<pitch><step>${steps[pc]}</step>${altXml}<octave>${oct}</octave></pitch>`;
   }
 
+  /** Maps MusicXML division counts (12 divs = quarter note) to notation type & tuplet tags. */
   function xmlDurTags(divs) {
     const map = {
       48: `<type>whole</type>`,
@@ -1133,6 +1398,7 @@
     return `<harmony><root><root-step>${rootStep}</root-step>${altTag}</root><kind text="${escXml(firstToken)}">${kind}</kind></harmony>`;
   }
 
+  /** Generates a 2-staff MusicXML 3.1 score honoring active comping rhythms & voicings. */
   function exportMusicXML() {
     const DIV = 12;
     const BAR_DIVS = 48;
@@ -1146,7 +1412,7 @@
       `<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "${dtdUrl}">`,
       `<score-partwise version="3.1">`,
       `  <work><work-title>Peri's Scope (Montreux II, 1970)</work-title></work>`,
-      `  <identification><creator type="composer">Bill Evans</creator><encoding><software>Peri's Scope Orbifold Explorer v40</software></encoding></identification>`,
+      `  <identification><creator type="composer">Bill Evans</creator><encoding><software>Peri's Scope Orbifold Explorer v42</software></encoding></identification>`,
       `  <part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list>`,
       `  <part id="P1">`
     ];
@@ -1162,6 +1428,7 @@
       const harmonyTag = chordToXmlHarmony(bar.ch);
       if (harmonyTag) xml.push(`      ${harmonyTag}`);
 
+      // Staff 1: Right-Hand Solo Line
       const events = (bar.solo || []).map(ev => {
         const startDiv = Math.min(BAR_DIVS - 1, Math.max(0, Math.round((ev[0] * 0.5 + (ev[3] || 0)) * DIV)));
         return { start: startDiv, midi: ev[1] };
@@ -1192,12 +1459,14 @@
 
       xml.push(`      <backup><duration>${BAR_DIVS}</duration></backup>`);
 
+      // Staff 2: Left-Hand Comping Chords (honoring getCompHits(bar))
       if (bar.tacet) {
         xml.push(`      <note><rest/><duration>${BAR_DIVS}</duration><voice>2</voice><type>whole</type><staff>2</staff></note>`);
       } else {
         const { notes } = buildVoicing(bar, mode, abPref, prevMidis);
         prevMidis = notes.slice();
-        const hits = (bar.hits && bar.hits.length) ? bar.hits.map(s => s * 6).sort((a, b) => a - b) : [0];
+        const activeHits = getCompHits(bar);
+        const hits = activeHits.length ? activeHits.map(s => s * 6).sort((a, b) => a - b) : [0];
         let c2 = 0;
         hits.forEach((hStart, hIdx) => {
           if (hStart > c2) {
@@ -1223,7 +1492,7 @@
     });
 
     xml.push(`  </part>`, `</score-partwise>`);
-    downloadBlob(new Blob([xml.join("\n")], { type: "application/vnd.recordare.musicxml+xml;charset=utf-8" }), "peris_scope_montreux_ii_v40.musicxml");
+    downloadBlob(new Blob([xml.join("\n")], { type: "application/vnd.recordare.musicxml+xml;charset=utf-8" }), "peris_scope_montreux_ii_v42.musicxml");
   }
 
   function writeVarLen(val) {
@@ -1259,6 +1528,7 @@
     ];
   }
 
+  /** Generates a 3-track Type-1 Standard MIDI File (RH Solo, LH Comping, Upright Bass). */
   function exportStandardMidi() {
     const TPQ = 480;
     const bpm = Number(document.getElementById("bpmSlider").value);
@@ -1294,9 +1564,11 @@
       if (!bar.tacet) {
         const { notes } = buildVoicing(bar, mode, abPref, prevMidis);
         prevMidis = notes.slice();
-        bar.hits.forEach(slot => {
+        const activeHits = getCompHits(bar);
+        activeHits.forEach((slot, hIdx) => {
           const startTick = barStartTick + Math.round(slot * 0.5 * TPQ);
-          const durTicks = Math.round(TPQ * 1.2);
+          const nextSlot = hIdx + 1 < activeHits.length ? activeHits[hIdx + 1] : 8;
+          const durTicks = Math.max(Math.round(TPQ * 0.45), Math.round((nextSlot - slot) * 0.5 * TPQ * 0.85));
           notes.forEach(m => {
             compEvents.push({ tick: startTick, order: 10, data: [0x91, m, 76] });
             compEvents.push({ tick: startTick + durTicks, order: 5, data: [0x81, m, 0x00] });
@@ -1330,17 +1602,17 @@
       ...buildMidiTrack(compEvents),
       ...buildMidiTrack(bassEvents)
     ]);
-    downloadBlob(new Blob([midiBytes], { type: "audio/midi" }), "peris_scope_montreux_ii_v40.mid");
+    downloadBlob(new Blob([midiBytes], { type: "audio/midi" }), "peris_scope_montreux_ii_v42.mid");
   }
 
-  // ==================== 72-MEASURE SCRUBBER & EXACT LANDMARK LOOPS ====================
+  // ==================== 10. 72-MEASURE SCRUBBER, HUD & TUPLET SCHEDULER ====================
   function getLoopRange() {
     const preset = document.getElementById("loopPresetSelect").value;
     if (preset === "bar") return [currentBarIdx, currentBarIdx];
-    if (preset === "crossrhythm") return [14, 17]; // mm. 15-18
-    if (preset === "solobreak") return [24, 25];   // mm. 25-26
-    if (preset === "abm6") return [46, 48];        // mm. 47-49
-    if (preset === "poleclimb") return [56, 57];   // mm. 57-58
+    if (preset === "crossrhythm") return [14, 17]; // mm. 15–18
+    if (preset === "solobreak") return [24, 25];   // mm. 25–26
+    if (preset === "abm6") return [46, 48];        // mm. 47–49
+    if (preset === "poleclimb") return [56, 57];   // mm. 57–58
     return null;
   }
 
@@ -1372,19 +1644,22 @@
     if (activePill) activePill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
   }
 
-  // ==================== HUD, METRICS & VOICING UPDATES ====================
+  const SLOT_NAMES = ["1", "1&", "2", "2&", "3", "3&", "4", "4&"];
+
   function updateMeasureDisplay(auditionNow = false) {
     const bar = MEASURES[currentBarIdx];
     const mode = document.getElementById("voicingModeSelect").value;
     const abPref = document.getElementById("abFormSelect").value;
     const { notes, form } = buildVoicing(bar, mode, abPref, prevVoicingMidis);
     const analysis = analyzeOrbifold(notes, prevVoicingMidis);
+    const activeHits = getCompHits(bar);
 
     document.getElementById("hudSection").textContent = `${bar.sec} • MEASURE ${bar.m}`;
     document.getElementById("hudChord").textContent = bar.tacet ? bar.ch : `${bar.ch} [Form ${form}]`;
+    const hitLabel = activeHits.length ? ` [Hits: ${activeHits.map(s => SLOT_NAMES[s]).join(", ")}]` : "";
     document.getElementById("hudNotes").textContent = bar.tacet
       ? "Comping: Tacet (Solo Piano)"
-      : `Voicing: ${notes.map(midiToName).join(" - ")}`;
+      : `Voicing: ${notes.map(midiToName).join(" - ")}${hitLabel}`;
 
     const soloStr = bar.solo && bar.solo.length
       ? bar.solo.map(([, m]) => midiToName(m)).join(" → ")
@@ -1408,7 +1683,7 @@
     const tupletSlots = new Set((bar.solo || []).filter(ev => (ev[3] || 0) > 0).map(([s]) => s));
     document.querySelectorAll("#slotGrid .slot").forEach(el => {
       const s = Number(el.dataset.s);
-      el.classList.toggle("hit", !bar.tacet && bar.hits.includes(s));
+      el.classList.toggle("hit", !bar.tacet && activeHits.includes(s));
       el.classList.toggle("solohit", soloSlots.has(s));
       el.classList.toggle("tuplet", tupletSlots.has(s));
       el.classList.toggle("now", s === currentSlot);
@@ -1446,7 +1721,6 @@
     }
   }
 
-  // ==================== SUB-BEAT TUPLET SCHEDULER & SECTION RESET ====================
   let nextSlotTime = 0;
   let timerID = null;
   let schedBarIdx = 0;
@@ -1471,6 +1745,7 @@
     updateMeasureDisplay(auditionNow);
   }
 
+  /** Schedules a single swung 8th-note slot with dynamic comping durations & tuplets. */
   function scheduleSlot(barIdx, slot, time) {
     const bar = MEASURES[barIdx];
     const bpm = Number(document.getElementById("bpmSlider").value);
@@ -1495,8 +1770,14 @@
       const { notes } = buildVoicing(bar, mode, abPref, schedPrevMidis);
       if (slot === 0) schedPrevMidis = notes.slice();
 
-      if (bar.hits.includes(slot)) {
-        notes.forEach((m, i) => playPianoNote(m, time + i * 0.012, beatSec * 1.4, 0.68, false));
+      const activeHits = getCompHits(bar);
+      const hitIdx = activeHits.indexOf(slot);
+      if (hitIdx !== -1) {
+        const nextHit = hitIdx + 1 < activeHits.length ? activeHits[hitIdx + 1] : 8;
+        const gapEighths = Math.max(1, nextHit - slot);
+        const compDur = gapEighths <= 2 ? beatSec * 0.55 : beatSec * 1.25;
+        const compVel = (slot % 2 === 1) ? 0.72 : 0.64;
+        notes.forEach((m, i) => playPianoNote(m, time + i * 0.011, compDur, compVel, false));
       }
 
       if (slot === 0 && bar.bass[0]) playUprightBass(bar.bass[0], time, beatSec * 1.8);
@@ -1576,9 +1857,9 @@
       document.exitFullscreen().catch(() => {});
     }
   }
-<!-- ==================== END OF PART 5A OF 5 (v40) ==================== -->
-<!-- ==================== PART 5B OF 5: 3D RENDERER, IPHONE GESTURES & CONTROLS (v40) ==================== -->
-  // ==================== 3D/4D ORBIFOLD RENDERER (4.5x ZOOM + PAN) ====================
+<!-- ==================== END OF PART 5A OF 5 (v42) ==================== -->
+<!-- ==================== PART 5B OF 5: 3D RENDERER, IPHONE GESTURES & CONTROLS (v42) ==================== -->
+  // ==================== 11. 3D/4D ORBIFOLD RENDERER & CAMERA PROJECTION ====================
   function project3D(pt, w, h) {
     let ay = rotY, ax = rotX;
     if (camMode === "top") { ax = 1.48; }
@@ -1753,7 +2034,7 @@
   }
   requestAnimationFrame(renderOrbifold);
 
-  // ==================== DESKTOP MOUSE + IPHONE TOUCH GESTURES ON CANVAS ====================
+  // ==================== 12. DESKTOP MOUSE & IPHONE MULTI-TOUCH GESTURES ====================
   function triggerExploreTap(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
     const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
@@ -1874,7 +2155,7 @@
     lastTouchCenter = null;
   });
 
-  // ==================== AUDITION PIANO (TOUCH GLISSANDO + A-K • OCTAVE Z/X) ====================
+  // ==================== 13. TOUCH-GLISSANDO & QWERTY AUDITION KEYBOARD ====================
   const KEY_DEFS = [
     { semi: 0, label: "C", key: "A", black: false },
     { semi: 1, label: "Db", key: "W", black: true, left: "9.5%" },
@@ -1961,7 +2242,7 @@
     });
   }
 
-  // ==================== CONTROL BINDINGS & GLOBAL SPACEBAR ====================
+  // ==================== 14. EVENT LISTENERS & GLOBAL KEYBOARD SHORTCUTS ====================
   document.getElementById("btnPlay").addEventListener("click", togglePlay);
   document.getElementById("btnTest").addEventListener("click", () => updateMeasureDisplay(true));
   document.getElementById("btnReloadSamples").addEventListener("click", () => {
@@ -1974,6 +2255,12 @@
     e.target.blur();
   });
   document.getElementById("btnFullscreen").addEventListener("click", toggleFullscreen);
+
+  document.getElementById("btnToggleHud").addEventListener("click", e => {
+    const hud = document.getElementById("hudOverlay");
+    hud.classList.toggle("collapsed");
+    e.target.textContent = hud.classList.contains("collapsed") ? "HUD" : "Hide HUD";
+  });
 
   document.getElementById("btnExportXml").addEventListener("click", exportMusicXML);
   document.getElementById("btnExportMidi").addEventListener("click", exportStandardMidi);
@@ -2024,6 +2311,11 @@
     e.target.blur();
   });
 
+  document.getElementById("compRhythmSelect").addEventListener("change", e => {
+    updateMeasureDisplay(!isPlaying);
+    e.target.blur();
+  });
+
   document.getElementById("voicingModeSelect").addEventListener("change", e => {
     updateMeasureDisplay(!isPlaying);
     e.target.blur();
@@ -2051,9 +2343,10 @@
   });
 
   document.getElementById("btnResetPan").addEventListener("click", () => {
-    panX = 0; panY = 0; zoom = 1.65;
+    panX = 0; panY = 0;
+    zoom = window.innerWidth <= 860 ? 1.85 : 1.65;
     document.getElementById("zoomSlider").value = zoom;
-    document.getElementById("lblZoom").textContent = "1.65x";
+    document.getElementById("lblZoom").textContent = `${zoom.toFixed(2)}x`;
   });
 
   document.getElementById("zoomSlider").addEventListener("input", e => {
@@ -2181,7 +2474,7 @@
     if (keyMatch) triggerAuditionKey(keyMatch.semi);
   }, true);
 
-  // ==================== INITIALIZE APP ====================
+  // ==================== 15. APPLICATION BOOTSTRAP ====================
   populateRiffPresets();
   buildScrubber();
   buildKeyboard();
@@ -2190,4 +2483,4 @@
 </script>
 </body>
 </html>
-<!-- ==================== END OF PART 5B OF 5 (v40) ==================== -->
+<!-- ==================== END OF PART 5B OF 5 (v42) ==================== -->
