@@ -1281,7 +1281,7 @@
     document.getElementById("editSoloInput").value = (bar.solo && bar.solo.length)
       ? bar.solo.map(([, m]) => midiToName(m)).join(" ")
       : "";
-    document.getElementById("editRiffPresetSelect").value = "";
+    document.getElementById("editRiffPresetSelect").value = bar.riffKey || "";
   }
 
   /** Applies custom chord symbols, comping notes, or solo lines edited in the sidebar. */
@@ -1324,6 +1324,7 @@
 
   function resetBarEdit() {
     MEASURES[currentBarIdx] = JSON.parse(JSON.stringify(ORIGINAL_MEASURES[currentBarIdx]));
+    delete MEASURES[currentBarIdx].riffKey;
     buildScrubber();
     updateMeasureDisplay(!isPlaying);
   }
@@ -2330,14 +2331,23 @@
   document.getElementById("btnResetBarEdit").addEventListener("click", resetBarEdit);
 
   document.getElementById("editRiffPresetSelect").addEventListener("change", e => {
-    const rk = EVANS_RIFF_BANK[e.target.value];
+    const key = e.target.value;
+    const rk = EVANS_RIFF_BANK[key];
     if (rk) {
       const bar = MEASURES[currentBarIdx];
+      bar.riffKey = key;
       bar.solo = JSON.parse(JSON.stringify(rk.notes));
       bar.motif = rk.label;
-      updateMeasureDisplay(!isPlaying);
+      updateMeasureDisplay(false);
+      if (!isPlaying && bar.solo && bar.solo.length) {
+        initAudio();
+        const now = audioCtx.currentTime;
+        const beatSec = 60 / Number(document.getElementById("bpmSlider").value);
+        bar.solo.forEach(([s, m, vel, off]) => {
+          playPianoNote(m, now + (s * 0.5 + (off || 0)) * beatSec, 0.42, vel || 0.85, true);
+        });
+      }
     }
-    e.target.blur();
   });
 
   document.getElementById("btnSolo").addEventListener("click", e => {
